@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" fill="none" role="img" aria-label="Next.js">
+  <circle cx="90" cy="90" r="88" fill="#000000" stroke="#3f3f46" stroke-width="4" />
+  <path
+    d="M149.508 157.52 69.142 54H54v71.97h12.114V69.384l73.996 95.228a90.02 90.02 0 0 0 9.398-7.092Z"
+    fill="url(#nextjs-fade)"
+  />
+  <path d="M115 54h12v72h-12V54Z" fill="#ffffff" />
+  <defs>
+    <linearGradient id="nextjs-fade" x1="109" y1="116.5" x2="144.5" y2="168.5" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#ffffff" />
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0" />
+    </linearGradient>
+  </defs>
+</svg>
