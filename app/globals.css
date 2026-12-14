@@ -1,26 +1,110 @@
 @import "tailwindcss";
 
+/* Follows the OS theme until the visitor picks one with the toggle. */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: light dark;
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@custom-variant dark {
+  &:where([data-theme="dark"], [data-theme="dark"] *) {
+    @slot;
+  }
+  @media (prefers-color-scheme: dark) {
+    &:where(:root:not([data-theme]) *) {
+      @slot;
+    }
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@theme inline {
+  --color-bg: light-dark(#f8fafc, #050811);
+  --color-surface: light-dark(#ffffff, #0c1120);
+  --color-fg: light-dark(#0f1729, #e1e7ef);
+  --color-muted: light-dark(#556070, #98a3b8);
+  --color-line: light-dark(#e2e8f0, #222c42);
+  --color-accent: light-dark(#6553c4, #9d8cf2);
+  --color-on-accent: light-dark(#ffffff, #0b0a1c);
+  --font-sans: var(--font-be-vietnam), ui-sans-serif, system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+/* The night sky of the first portfolio, drawn once and left still. */
+@utility starfield {
+  background-image:
+    radial-gradient(1.5px 1.5px at 335px 158px, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 408px 53px, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 78px 100px, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 378px 63px, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 523px 223px, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 42px 92px, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 448px 432px, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 75px 250px, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 96px 438px, #fff, transparent),
+    radial-gradient(1px 1px at 64px 583px, #fffc, transparent),
+    radial-gradient(1px 1px at 130px 232px, #fffc, transparent),
+    radial-gradient(1px 1px at 649px 646px, #fffc, transparent),
+    radial-gradient(1px 1px at 600px 67px, #fffc, transparent),
+    radial-gradient(1px 1px at 594px 603px, #fffc, transparent),
+    radial-gradient(1px 1px at 410px 54px, #fffc, transparent),
+    radial-gradient(1px 1px at 230px 51px, #fffc, transparent),
+    radial-gradient(1px 1px at 574px 140px, #fffc, transparent),
+    radial-gradient(1px 1px at 300px 433px, #fffc, transparent),
+    radial-gradient(1px 1px at 151px 557px, #fffc, transparent),
+    radial-gradient(1px 1px at 124px 588px, #fffc, transparent),
+    radial-gradient(2px 2px at 319px 577px, #fff9, transparent),
+    radial-gradient(2px 2px at 839px 702px, #fff9, transparent),
+    radial-gradient(2px 2px at 189px 109px, #fff9, transparent),
+    radial-gradient(2px 2px at 599px 588px, #fff9, transparent),
+    radial-gradient(2px 2px at 658px 196px, #fff9, transparent),
+    radial-gradient(2px 2px at 385px 103px, #fff9, transparent),
+    radial-gradient(2px 2px at 564px 733px, #fff9, transparent),
+    radial-gradient(2px 2px at 68px 581px, #fff9, transparent);
+  background-size:
+    613px 547px,
+    613px 547px,
+    613px 547px,
+    613px 547px,
+    613px 547px,
+    613px 547px,
+    613px 547px,
+    613px 547px,
+    613px 547px,
+    787px 709px,
+    787px 709px,
+    787px 709px,
+    787px 709px,
+    787px 709px,
+    787px 709px,
+    787px 709px,
+    787px 709px,
+    787px 709px,
+    787px 709px,
+    787px 709px,
+    967px 883px,
+    967px 883px,
+    967px 883px,
+    967px 883px,
+    967px 883px,
+    967px 883px,
+    967px 883px,
+    967px 883px;
 }
