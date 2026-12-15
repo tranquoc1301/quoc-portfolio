@@ -1,3 +1,4 @@
+import { LanguageMenu } from "@/components/language-menu";
 import { SectionNav } from "@/components/section-nav";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { dictionaries, type Locale } from "@/content/site";
@@ -12,7 +13,6 @@ export function SiteHeader({
   page: "home" | "experience";
 }) {
   const t = dictionaries[locale];
-  const otherLocale = locale === "en" ? "vi" : "en";
   const suffix = page === "home" ? "" : `/${page}`;
   // Away from the home page, section links have to lead back to it.
   const base = page === "home" ? "" : `/${locale}`;
@@ -52,16 +52,8 @@ export function SiteHeader({
             />
           </div>
           <div className="flex items-center gap-1">
-            <a
-              href={`/${otherLocale}${suffix}`}
-              hrefLang={otherLocale}
-              aria-label={t.switchLanguage}
-              title={t.switchLanguage}
-              className="grid size-9 place-items-center rounded-full text-sm font-medium text-muted hover:bg-line/60 hover:text-fg"
-            >
-              {otherLocale.toUpperCase()}
-            </a>
-            <ThemeToggle label={t.themeToggle} />
+            <LanguageMenu label={t.language} current={locale} suffix={suffix} />
+            <ThemeToggle label={t.theme} names={t.themeNames} />
           </div>
         </div>
       </header>
