@@ -1,7 +1,23 @@
 "use client";
 
-import { Moon, Sun } from "lucide-react";
-import { useLayoutEffect } from "react";
+import { Check, Monitor, Moon, Sun } from "lucide-react";
+import { useLayoutEffect, useState } from "react";
+import {
+  Menu,
+  MenuContent,
+  MenuRadioGroup,
+  MenuRadioItem,
+  MenuTrigger,
+  menuItem,
+  menuTrigger,
+} from "@/components/ui/menu";
+
+const options = [
+  ["light", Sun],
+  ["dark", Moon],
+  ["system", Monitor],
+] as const;
+type Theme = (typeof options)[number][0];
 
 const readTheme = () => {
   try {
@@ -11,35 +27,55 @@ const readTheme = () => {
   }
 };
 
-export function ThemeToggle({ label }: { label: string }) {
+export function ThemeToggle({
+  label,
+  names,
+}: {
+  label: string;
+  names: Record<Theme, string>;
+}) {
+  const [theme, setTheme] = useState<string>("system");
+
   // React's dev remount clears the attribute set by the inline script.
   useLayoutEffect(() => {
     const saved = readTheme();
     if (saved) document.documentElement.dataset.theme = saved;
   }, []);
 
-  function toggle() {
+  function select(next: Theme) {
+    setTheme(next);
     const root = document.documentElement;
-    const dark = root.dataset.theme
-      ? root.dataset.theme === "dark"
-      : matchMedia("(prefers-color-scheme: dark)").matches;
-    const next = dark ? "light" : "dark";
-    root.dataset.theme = next;
+    // Without the attribute, CSS follows the OS setting.
+    if (next === "system") delete root.dataset.theme;
+    else root.dataset.theme = next;
     try {
-      localStorage.setItem("theme", next);
+      if (next === "system") localStorage.removeItem("theme");
+      else localStorage.setItem("theme", next);
     } catch {}
   }
 
   return (
-    <button
-      type="button"
-      onClick={toggle}
-      aria-label={label}
-      title={label}
-      className="grid size-9 cursor-pointer place-items-center rounded-md text-muted hover:bg-line/60 hover:text-fg"
+    <Menu
+      modal={false}
+      onOpenChange={(open) => {
+        if (open) setTheme(document.documentElement.dataset.theme ?? "system");
+      }}
     >
-      <Moon aria-hidden className="size-4 dark:hidden" />
-      <Sun aria-hidden className="hidden size-4 dark:block" />
-    </button>
+      <MenuTrigger aria-label={label} title={label} className={menuTrigger}>
+        <Sun aria-hidden className="size-4 dark:hidden" />
+        <Moon aria-hidden className="hidden size-4 dark:block" />
+      </MenuTrigger>
+      <MenuContent>
+        <MenuRadioGroup value={theme} onValueChange={select}>
+          {options.map(([value, Icon]) => (
+            <MenuRadioItem key={value} value={value} closeOnClick className={menuItem}>
+              <Icon aria-hidden className="size-4" />
+              {names[value]}
+              {value === theme && <Check aria-hidden className="ml-auto size-4 text-accent" />}
+            </MenuRadioItem>
+          ))}
+        </MenuRadioGroup>
+      </MenuContent>
+    </Menu>
   );
 }
