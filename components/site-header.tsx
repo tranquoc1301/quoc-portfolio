@@ -1,7 +1,8 @@
 import { LanguageMenu } from "@/components/language-menu";
 import { SectionNav } from "@/components/section-nav";
 import { ThemeToggle } from "@/components/theme-toggle";
-import { dictionaries, type Locale } from "@/content/site";
+import { dictionaries } from "@/content/dictionaries";
+import type { Locale } from "@/content/i18n";
 
 const homeSections = ["projects", "about", "skills", "contact"] as const;
 

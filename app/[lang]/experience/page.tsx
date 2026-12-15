@@ -3,11 +3,9 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 import { lang } from "next/root-params";
 import { SiteHeader } from "@/components/site-header";
-import {
-  dictionaries,
-  experience,
-  isLocale,
-} from "@/content/site";
+import { dictionaries } from "@/content/dictionaries";
+import { isLocale, locales } from "@/content/i18n";
+import { experience } from "@/content/site";
 
 export async function generateMetadata(): Promise<Metadata> {
   const locale = await lang();
@@ -19,7 +17,9 @@ export async function generateMetadata(): Promise<Metadata> {
     description: t.experienceText,
     alternates: {
       canonical: `/${locale}/experience`,
-      languages: { en: "/en/experience", vi: "/vi/experience" },
+      languages: Object.fromEntries(
+        locales.map((l) => [l, `/${l}/experience`]),
+      ),
     },
   };
 }

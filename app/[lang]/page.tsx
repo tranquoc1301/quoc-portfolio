@@ -22,9 +22,9 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
+import { dictionaries } from "@/content/dictionaries";
+import { isLocale } from "@/content/i18n";
 import {
-  dictionaries,
-  isLocale,
   profile,
   projects,
   skills,
@@ -146,8 +146,12 @@ export default async function Page() {
             className={`${container} flex flex-col items-center py-20 text-center sm:py-28`}
           >
             <h1 className="text-4xl font-semibold tracking-tight text-balance sm:text-6xl">
-              {t.greeting} <span className="text-accent">{firstName}</span>{" "}
+              {t.greeting}
+              {/* Japanese punctuation already carries its own space. */}
+              {locale !== "ja" && " "}
+              <span className="text-accent">{firstName}</span>{" "}
               {restName.join(" ")}
+              {t.greetingSuffix}
             </h1>
             <p className="mt-6 max-w-2xl text-lg leading-relaxed text-balance text-muted">
               {t.bio}

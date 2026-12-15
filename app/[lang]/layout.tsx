@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { Be_Vietnam_Pro } from "next/font/google";
 import { notFound } from "next/navigation";
 import { lang } from "next/root-params";
-import { dictionaries, isLocale, locales } from "@/content/site";
+import { dictionaries } from "@/content/dictionaries";
+import { isLocale, locales } from "@/content/i18n";
 import "../globals.css";
 
 const font = Be_Vietnam_Pro({
@@ -29,7 +30,7 @@ export async function generateMetadata(): Promise<Metadata> {
     description: t.metaDescription,
     alternates: {
       canonical: `/${locale}`,
-      languages: { en: "/en", vi: "/vi" },
+      languages: Object.fromEntries(locales.map((l) => [l, `/${l}`])),
     },
   };
 }
