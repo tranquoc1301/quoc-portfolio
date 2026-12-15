@@ -10,12 +10,14 @@ import {
   menuItem,
   menuTrigger,
 } from "@/components/ui/menu";
+import { locales, type Locale } from "@/content/i18n";
 
 // Each language is named in itself, so it can be found from either version.
-const languages = [
-  { locale: "en", name: "English", icon: "english.svg" },
-  { locale: "vi", name: "Tiếng Việt", icon: "vietnamese.svg" },
-] as const;
+const languages: Record<Locale, { name: string; icon: string }> = {
+  en: { name: "English", icon: "english.svg" },
+  vi: { name: "Tiếng Việt", icon: "vietnamese.svg" },
+  ja: { name: "日本語", icon: "japanese.png" },
+};
 
 export function LanguageMenu({
   label,
@@ -23,7 +25,7 @@ export function LanguageMenu({
   suffix,
 }: {
   label: string;
-  current: "en" | "vi";
+  current: Locale;
   suffix: string;
 }) {
   return (
@@ -32,7 +34,7 @@ export function LanguageMenu({
         {current.toUpperCase()}
       </MenuTrigger>
       <MenuContent>
-        {languages.map(({ locale, name, icon }) => (
+        {locales.map((locale) => (
           <MenuLinkItem
             key={locale}
             href={`/${locale}${suffix}`}
@@ -42,8 +44,8 @@ export function LanguageMenu({
             closeOnClick
             className={menuItem}
           >
-            <Image src={`/icons/${icon}`} alt="" width={16} height={16} className="size-4 object-contain" />
-            {name}
+            <Image src={`/icons/${languages[locale].icon}`} alt="" width={16} height={16} className="size-4 object-contain" />
+            {languages[locale].name}
             {locale === current && <Check aria-hidden className="ml-auto size-4 text-accent" />}
           </MenuLinkItem>
         ))}
