@@ -1,6 +1,7 @@
 import {
   ArrowDown,
   ArrowUpRight,
+  Briefcase,
   Code,
   Cpu,
   FileText,
@@ -11,6 +12,7 @@ import {
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { lang } from "next/root-params";
+import { ContactForm } from "@/components/contact-form";
 import { CopyButton } from "@/components/copy-button";
 import { SkillsFilter } from "@/components/skills-filter";
 import { SiteHeader } from "@/components/site-header";
@@ -37,6 +39,7 @@ const button =
 const outline = `${button} border border-line bg-surface hover:border-muted`;
 const textLink =
   "inline-flex items-center gap-1 text-sm font-medium text-accent underline-offset-4 hover:underline";
+const channel = "flex min-w-0 flex-1 items-center gap-4 rounded-2xl p-4";
 const external = { target: "_blank", rel: "noopener noreferrer" };
 
 export default async function Page() {
@@ -263,27 +266,42 @@ export default async function Page() {
         </Section>
 
         <Section id="contact" title={t.nav.contact} text={t.contactText}>
-          <div className={`${card} mx-auto max-w-2xl p-6 text-center sm:p-10`}>
-            <span className="mx-auto grid size-12 place-items-center rounded-full bg-accent/10 text-accent">
-              <Mail aria-hidden className="size-6" />
-            </span>
-            <p className="mt-4 text-xl font-semibold break-all sm:text-2xl">
-              {profile.email}
-            </p>
-            <div className="mt-6 flex flex-wrap justify-center gap-3">
-              <a
-                href={`mailto:${profile.email}`}
-                className={`${button} bg-accent text-on-accent hover:opacity-90`}
-              >
-                <Mail aria-hidden className="size-4" />
-                {t.emailMe}
-              </a>
-              <CopyButton
-                value={profile.email}
-                label={t.copy}
-                doneLabel={t.copied}
-                className={`${outline} cursor-pointer`}
-              />
+          <div className="grid items-start gap-6 md:grid-cols-2">
+            <div>
+              <h3 className="text-lg font-semibold">{t.channels}</h3>
+              <ul className="mt-5 space-y-4">
+                <li className={`${card} flex items-center gap-2 pr-3 hover:border-accent`}>
+                  <a href={`mailto:${profile.email}`} className={channel}>
+                    <ChannelText icon={<Mail aria-hidden className="size-5" />} title="Email" text={profile.email} />
+                  </a>
+                  <CopyButton
+                    value={profile.email}
+                    label={t.copy}
+                    doneLabel={t.copied}
+                    className="grid size-9 shrink-0 cursor-pointer place-items-center rounded-full text-muted hover:bg-line/60 hover:text-fg [&>span]:sr-only"
+                  />
+                </li>
+                <li className={`${card} hover:border-accent`}>
+                  <a href={profile.github} {...external} className={channel}>
+                    <ChannelText icon={<Code aria-hidden className="size-5" />} title="GitHub" text={profile.github.replace("https://", "")} />
+                    <ArrowUpRight aria-hidden className="ml-auto size-4 shrink-0 text-muted" />
+                  </a>
+                </li>
+                <li className={`${card} flex`}>
+                  <div className={channel}>
+                    <ChannelText icon={<MapPin aria-hidden className="size-5" />} title={t.locationLabel} text={t.location} />
+                  </div>
+                </li>
+                <li className={`${card} flex`}>
+                  <div className={channel}>
+                    <ChannelText icon={<Briefcase aria-hidden className="size-5" />} title={t.statusLabel} text={t.status} />
+                  </div>
+                </li>
+              </ul>
+            </div>
+            <div className={`${card} p-6 sm:p-8`}>
+              <h3 className="text-lg font-semibold">{t.leaveMessage}</h3>
+              <ContactForm labels={t.contactForm} />
             </div>
           </div>
         </Section>
@@ -326,5 +344,27 @@ function Section({
       </div>
       {children}
     </section>
+  );
+}
+
+function ChannelText({
+  icon,
+  title,
+  text,
+}: {
+  icon: React.ReactNode;
+  title: string;
+  text: string;
+}) {
+  return (
+    <>
+      <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-accent/10 text-accent">
+        {icon}
+      </span>
+      <span className="min-w-0">
+        <span className="block text-sm font-semibold">{title}</span>
+        <span className="block text-sm break-words text-muted">{text}</span>
+      </span>
+    </>
   );
 }
