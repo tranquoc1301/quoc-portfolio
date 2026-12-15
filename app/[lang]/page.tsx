@@ -1,7 +1,6 @@
 import {
   ArrowDown,
   ArrowUpRight,
-  Briefcase,
   Code,
   Cpu,
   FileText,
@@ -290,11 +289,6 @@ export default async function Page() {
                 <li className={`${card} flex`}>
                   <div className={channel}>
                     <ChannelText icon={<MapPin aria-hidden className="size-5" />} title={t.locationLabel} text={t.location} />
-                  </div>
-                </li>
-                <li className={`${card} flex`}>
-                  <div className={channel}>
-                    <ChannelText icon={<Briefcase aria-hidden className="size-5" />} title={t.statusLabel} text={t.status} />
                   </div>
                 </li>
               </ul>

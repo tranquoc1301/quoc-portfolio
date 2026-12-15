@@ -217,7 +217,6 @@ const en = {
   channels: "Contact channels",
   leaveMessage: "Leave a message",
   locationLabel: "Location",
-  statusLabel: "Status",
   contactForm: {
     name: "Full name",
     namePlaceholder: "Your name",
@@ -292,7 +291,6 @@ const vi: typeof en = {
   channels: "Kênh liên hệ",
   leaveMessage: "Để lại tin nhắn",
   locationLabel: "Địa điểm",
-  statusLabel: "Trạng thái",
   contactForm: {
     name: "Họ và tên",
     namePlaceholder: "Tên của bạn",

@@ -44,10 +44,6 @@ export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body className="bg-bg font-sans text-fg antialiased">
-        <div
-          aria-hidden
-          className="starfield pointer-events-none fixed inset-0 -z-10 hidden dark:block"
-        />
         {children}
       </body>
     </html>
