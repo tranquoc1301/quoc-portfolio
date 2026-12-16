@@ -137,30 +137,32 @@ export const experience: {
   {
     company: "A1 Consulting",
     logo: "/icons/a1-consulting.svg",
-    role: "Fresher Technical Consulting",
+    role: "Technical Consultant (Fresher)",
     // Can be a date range such as "MM/YY–MM/YY".
     period: { en: "1 year", vi: "1 năm", ja: "1年" },
     intro: {
-      en: "Technical consulting on Odoo 19, mainly on three modules.",
-      vi: "Tư vấn kỹ thuật trên Odoo 19, chủ yếu ở ba phân hệ.",
-      ja: "Odoo 19の技術コンサルティングを担当し、主に3つのモジュールに携わりました。",
+      en: "Designed solutions and developed custom features on Odoo 19, from requirement analysis to implementation.",
+      vi: "Thiết kế giải pháp và phát triển tính năng tùy chỉnh trên Odoo 19, từ phân tích yêu cầu đến triển khai.",
+      ja: "Odoo 19で、要件分析から実装まで、ソリューションの設計とカスタム機能の開発を担当しました。",
     },
-    // What each module covers, so readers who don't know Odoo can follow.
     points: {
       en: [
-        { label: "Manufacturing", text: "Plans and tracks production." },
-        { label: "Quality", text: "Checks that products meet the standard." },
-        { label: "Maintenance", text: "Keeps machines and equipment running." },
+        { label: "Manufacturing", text: "Proposed and developed solutions for production planning, bills of materials and manufacturing order tracking." },
+        { label: "Quality", text: "Proposed and developed solutions for quality control points and inspections across production stages." },
+        { label: "Maintenance", text: "Proposed and developed solutions for preventive maintenance schedules and maintenance requests." },
+        { label: "Development", text: "Customized models, views and business logic using Python and XML." },
       ],
       vi: [
-        { label: "Manufacturing", text: "Lập kế hoạch và theo dõi sản xuất." },
-        { label: "Quality", text: "Kiểm soát sản phẩm đạt tiêu chuẩn." },
-        { label: "Maintenance", text: "Giữ máy móc, thiết bị hoạt động ổn định." },
+        { label: "Manufacturing", text: "Đề xuất và phát triển giải pháp cho kế hoạch sản xuất, định mức nguyên vật liệu (BoM) và theo dõi lệnh sản xuất." },
+        { label: "Quality", text: "Đề xuất và phát triển giải pháp cho điểm kiểm soát chất lượng và kiểm tra ở các công đoạn sản xuất." },
+        { label: "Maintenance", text: "Đề xuất và phát triển giải pháp cho lịch bảo trì phòng ngừa và yêu cầu bảo trì." },
+        { label: "Development", text: "Tùy chỉnh model, view và logic nghiệp vụ bằng Python và XML." },
       ],
       ja: [
-        { label: "製造", text: "生産を計画し、進捗を管理します。" },
-        { label: "品質管理", text: "製品が基準を満たしているか確認します。" },
-        { label: "設備保全", text: "機械や設備を安定して稼働させます。" },
+        { label: "製造", text: "生産計画、部品表（BoM）、製造オーダーの進捗管理に関するソリューションを提案・開発しました。" },
+        { label: "品質管理", text: "生産工程ごとの品質管理ポイントと検査に関するソリューションを提案・開発しました。" },
+        { label: "設備保全", text: "予防保全スケジュールと保全依頼に関するソリューションを提案・開発しました。" },
+        { label: "開発", text: "PythonとXMLでモデル、ビュー、業務ロジックをカスタマイズしました。" },
       ],
     },
   },
