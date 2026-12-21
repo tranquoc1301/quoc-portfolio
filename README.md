@@ -1,36 +1,85 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Quoc Portfolio
 
-## Getting Started
+Personal portfolio of Tran Quoc, available in three languages: **English**, **Tiếng Việt** and **日本語**.
 
-First, run the development server:
+Built with Next.js 16 (App Router), React 19, Tailwind CSS 4 and TypeScript, and deployed on Vercel.
+
+## Features
+
+- Multilingual routes (`/en`, `/vi`, `/ja`); `proxy.ts` redirects to the right locale based on the `Accept-Language` header.
+- Home page with hero, projects, about, skills and contact sections, plus a separate experience page.
+- Contact form that sends real email through Gmail SMTP (nodemailer), with a honeypot field, validation and in-memory rate limiting.
+- Full SEO setup: metadata, canonical URLs, hreflang, Open Graph, Twitter cards, sitemap, robots and JSON-LD.
+- Localized 404 and error pages.
+- Light and dark themes through `light-dark()` and the color tokens in `app/globals.css`.
+
+## Tech stack
+
+- [Next.js 16](https://nextjs.org) (App Router, Cache Components, Partial Prefetching)
+- React 19, TypeScript
+- Tailwind CSS 4 (through `@tailwindcss/turbopack`)
+- [Base UI](https://base-ui.com) (`@base-ui/react`) and [lucide-react](https://lucide.dev)
+- nodemailer
+
+## Getting started
+
+Requires [Bun](https://bun.sh). The project uses `bun.lock`; do not use npm or yarn.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
+bun install
+cp .env.example .env   # then fill in the variables below
 bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Commands
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Command         | Description                |
+| --------------- | -------------------------- |
+| `bun dev`       | Start the dev server       |
+| `bun run build` | Create a production build  |
+| `bun start`     | Serve the production build |
+| `bun run lint`  | Run ESLint                 |
 
-## Learn More
+There is no test runner. After making changes, run `bun run lint` and `bun run build`.
 
-To learn more about Next.js, take a look at the following resources:
+### Environment variables
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+| Variable               | Description                                                                                                                                                       |
+| ---------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `GMAIL_USER`           | Gmail account that sends contact form messages.                                                                                                                   |
+| `GMAIL_APP_PASSWORD`   | Google [App Password](https://myaccount.google.com/apppasswords) (requires 2-Step Verification).                                                                  |
+| `NEXT_PUBLIC_SITE_URL` | Public origin (e.g. `https://example.com`) used for canonical URLs, the sitemap and social previews. Falls back to the Vercel production URL, then `http://localhost:3000`. |
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+If `GMAIL_USER` or `GMAIL_APP_PASSWORD` is missing, the contact form returns the `failed` status. Never commit `.env`.
 
-## Deploy on Vercel
+## Project structure
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```
+app/[lang]/          Locale pages (home, experience, layout, error)
+app/actions.ts       Server action for the contact form
+app/global-*.tsx     Global 404 and error pages
+components/          Shared components
+components/sections/ Home page sections (server components)
+components/ui/       Wrappers around @base-ui/react and shared Tailwind classes
+content/             Content: site.ts, seo.ts, i18n.ts, dictionaries/{en,vi,ja}.ts
+public/projects/     Project screenshots
+public/icons/        Technology icons
+proxy.ts             Locale redirect
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Editing content
+
+- Every displayed string must exist in all three languages (en, vi, ja). Content data lives in `content/site.ts`; UI strings live in `content/dictionaries/`.
+- A new key in `Dictionary` (defined in `en.ts`) must also be added to `vi.ts` and `ja.ts`.
+- Put project images in `public/projects/` and reference them through the `image` field in `content/site.ts`.
+- To add a locale: edit `content/i18n.ts` and `content/dictionaries/index.ts`, create `content/dictionaries/<locale>.ts`, add its name and icon in `components/language-menu.tsx`, and translate every `Text` value in `content/site.ts`. `proxy.ts` picks the new locale up automatically.
+
+## Deployment
+
+Deployed on [Vercel](https://vercel.com). Set the environment variables above in the project settings.
+
+## Code review
+
+Code is reviewed with CodeRabbit. Before opening a PR, run `coderabbit review --base main` on the feature branch. Review rules live in `.coderabbit.yaml`.
