@@ -4,7 +4,8 @@ import { notFound } from "next/navigation";
 import { lang } from "next/root-params";
 import { SiteHeader } from "@/components/site-header";
 import { dictionaries } from "@/content/dictionaries";
-import { isLocale, locales } from "@/content/i18n";
+import { isLocale } from "@/content/i18n";
+import { pageMetadata } from "@/content/seo";
 import { experience } from "@/content/site";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -12,16 +13,12 @@ export async function generateMetadata(): Promise<Metadata> {
   if (!isLocale(locale)) notFound();
   const t = dictionaries[locale];
 
-  return {
+  return pageMetadata({
+    locale,
+    path: "/experience",
     title: `${t.nav.experience} — ${t.name}`,
     description: t.experienceText,
-    alternates: {
-      canonical: `/${locale}/experience`,
-      languages: Object.fromEntries(
-        locales.map((l) => [l, `/${l}/experience`]),
-      ),
-    },
-  };
+  });
 }
 
 export default async function ExperiencePage() {
