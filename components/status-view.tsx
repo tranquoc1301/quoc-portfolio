@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { Fragment, useEffect, useState } from "react";
 import { StatusMessage } from "@/components/status-message";
 import { button } from "@/components/ui/styles";
 import { dictionaries } from "@/content/dictionaries";
@@ -26,11 +26,17 @@ export function StatusView({
     );
     return () => cancelAnimationFrame(id);
   }, []);
-  const shown = first !== undefined && isLocale(first) ? [first] : locales;
+  const locale = first !== undefined && isLocale(first) ? first : undefined;
+  const shown = locale ? [locale] : locales;
   const action = "mt-6 cursor-pointer " + button + " bg-accent text-on-accent hover:opacity-90";
-  const label = shown
-    .map((l) => (kind === "notFound" ? dictionaries[l].notFound.home : dictionaries[l].error.retry))
-    .join(" / ");
+  const label = shown.map((l, i) => (
+    <Fragment key={l}>
+      {i > 0 && " / "}
+      <span lang={l}>
+        {kind === "notFound" ? dictionaries[l].notFound.home : dictionaries[l].error.retry}
+      </span>
+    </Fragment>
+  ));
 
   return (
     <main className="mx-auto flex min-h-screen w-full max-w-5xl flex-col items-center justify-center px-5 text-center sm:px-8">
@@ -43,7 +49,7 @@ export function StatusView({
         />
       ))}
       {kind === "notFound" ? (
-        <Link href="/" className={action}>
+        <Link href={locale ? `/${locale}` : "/"} className={action}>
           {label}
         </Link>
       ) : (
