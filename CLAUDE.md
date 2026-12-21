@@ -39,7 +39,7 @@ There is no test runner. After changes, run `bun run lint` and `bun run build` t
 ## Conventions
 
 - When adding or editing content, update **all three languages** (en, vi, ja). A new key in `Dictionary` must also be added to `vi.ts` and `ja.ts`.
-- Adding a locale: edit `content/i18n.ts` and `content/dictionaries/index.ts`; `proxy.ts` picks it up automatically.
+- Adding a locale: edit `content/i18n.ts` and `content/dictionaries/index.ts`, add the new `content/dictionaries/<locale>.ts`, add its name and icon in `components/language-menu.tsx`, and translate every `Text` value in `content/site.ts`; `proxy.ts` picks it up automatically.
 - Import alias: `@/` points to the repo root (e.g. `@/content/site`).
 - Colors use the tokens in `@theme` in `app/globals.css` (`bg`, `surface`, `fg`, `muted`, `line`, `accent`, `on-accent`) with `light-dark()`. Do not hardcode colors.
 - Keep the UI minimal; ask before adding a new UI library (`lucide-react` for icons and `@base-ui/react` are already available).
