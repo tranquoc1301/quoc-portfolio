@@ -25,6 +25,7 @@ export const projects: {
       ja: "不正解だった提出コードに対してAIがヒントを出し、次に解くべき問題を提案するプログラミング学習プラットフォームです。",
     },
     link: "https://github.com/tranquoc1301/CodeLab",
+    image: "/projects/codelab-problems.png",
     icons: ["react.svg", "typescript.svg", "postgresql.png"],
     highlights: {
       en: [
@@ -49,13 +50,14 @@ export const projects: {
     tags: ["FastAPI", "React", "TypeScript", "PostgreSQL", "Redis", "Docker"],
   },
   {
-    title: { en: "Portfolio v2", vi: "Portfolio v2", ja: "Portfolio v2" },
+    title: { en: "Quoc Portfolio", vi: "Quoc Portfolio", ja: "Quoc Portfolio" },
     description: {
       en: "A multilingual portfolio on the Next.js 16 App Router, with a contact form that sends real email through Gmail SMTP.",
       vi: "Portfolio đa ngôn ngữ trên Next.js 16 App Router, có form liên hệ gửi mail thật qua Gmail SMTP.",
       ja: "Next.js 16 App Routerで作成した多言語対応のポートフォリオサイトです。お問い合わせフォームからGmail SMTPで実際にメールを送信できます。",
     },
     link: "https://github.com/tranquoc1301/quoc-portfolio",
+    image: "/projects/quoc-portfolio-home.png",
     icons: ["nextjs.svg", "typescript.svg", "tailwind.svg"],
     highlights: {
       en: [
