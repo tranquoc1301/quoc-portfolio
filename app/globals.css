@@ -23,13 +23,13 @@
 }
 
 @theme inline {
-  --color-bg: light-dark(#fafafa, #0b0b0d);
-  --color-surface: light-dark(#ffffff, #141417);
-  --color-fg: light-dark(#18181b, #ededef);
+  --color-bg: light-dark(#fafafa, #1a1b21);
+  --color-surface: light-dark(#ffffff, #22232a);
+  --color-fg: light-dark(#18181b, #e4e4e8);
   --color-muted: light-dark(#52525b, #a1a1aa);
-  --color-line: light-dark(#e4e4e7, #27272a);
+  --color-line: light-dark(#e4e4e7, #33343c);
   --color-accent: light-dark(#2563eb, #7aa7ff);
-  --color-on-accent: light-dark(#ffffff, #0b0b0d);
+  --color-on-accent: light-dark(#ffffff, #1a1b21);
   --font-sans: var(--font-be-vietnam), ui-sans-serif, system-ui, sans-serif;
 }
 

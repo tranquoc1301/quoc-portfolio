@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=https://www.coderabbit.ai/integrations/schema.v2.json
+reviews:
+  profile: chill
+  path_filters:
+    - "!bun.lock"
+    - "!tsconfig.tsbuildinfo"
+    - "!public/**"
+  path_instructions:
+    - path: "content/**"
+      instructions: |
+        Every displayed string must provide all three locales (en, vi, ja).
+        A key added to the `Dictionary` type in `content/dictionaries/en.ts`
+        must also exist in `vi.ts` and `ja.ts`. Flag content that is missing a
+        locale or whose translations do not match the English meaning.
+    - path: "app/actions.ts"
+      instructions: |
+        This is the contact form server action. Check that input validation,
+        the `website` honeypot and rate limiting still run before any email is
+        sent, and that `GMAIL_*` credentials are never logged or returned to the
+        client. Returning the submitted `values` so the form keeps its text is
+        intentional.
+    - path: "{app,components}/**/*.{ts,tsx}"
+      instructions: |
+        Follow the Next.js version installed in this repo (Cache Components
+        enabled), not older App Router conventions. Colors must come from the
+        theme tokens in `app/globals.css` (`bg`, `surface`, `fg`, `muted`,
+        `line`, `accent`, `on-accent`); flag hardcoded color values.
