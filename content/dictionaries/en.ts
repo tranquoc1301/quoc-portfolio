@@ -1,7 +1,7 @@
 export const en = {
   name: "Tran Quoc",
   role: "Fullstack Developer",
-  metaDescription: "DUT Computer Science graduate with Odoo 19 consulting experience. Projects, skills and contact.",
+  metaDescription: "Danang University of Science and Technology (DUT) Information Technology – Japanese Language graduate seeking new opportunities. Projects, skills and contact.",
   bio: "Quoc Portfolio is where I share my journey and the things I've built. I recently graduated in Information Technology – Japanese Language from Danang University of Science and Technology, and I'm looking for new opportunities.",
   status: "Open to new opportunities",
   location: "Danang, Vietnam",

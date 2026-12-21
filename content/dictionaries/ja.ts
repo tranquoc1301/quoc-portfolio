@@ -3,7 +3,7 @@ import type { Dictionary } from "./en";
 export const ja: Dictionary = {
   name: "Tran Quoc",
   role: "フルスタックエンジニア",
-  metaDescription: "ダナン工科大学（DUT）コンピュータサイエンス学科卒業、Odoo 19のコンサルティング経験あり。プロジェクト、スキル、連絡先を掲載しています。",
+  metaDescription: "ダナン工科大学（DUT）の情報技術・日本語コースを卒業し、新しい機会を探しています。プロジェクト、スキル、連絡先を掲載しています。",
   bio: "Quoc Portfolioは、これまでの歩みと取り組んできたことを紹介するサイトです。ダナン工科大学の情報技術・日本語コースを卒業し、現在は新しい機会を探しています。",
   status: "新しい機会を探しています",
   location: "ベトナム・ダナン",

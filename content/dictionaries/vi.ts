@@ -3,7 +3,7 @@ import type { Dictionary } from "./en";
 export const vi: Dictionary = {
   name: "Trần Quốc",
   role: "Fullstack Developer",
-  metaDescription: "Tốt nghiệp Khoa học Máy tính tại DUT, có kinh nghiệm tư vấn Odoo 19. Dự án, kỹ năng và liên hệ.",
+  metaDescription: "Tốt nghiệp ngành Công nghệ thông tin – Ngoại ngữ Nhật tại Đại học Bách khoa Đà Nẵng (DUT), đang tìm kiếm cơ hội mới. Dự án, kỹ năng và liên hệ.",
   bio: "Quoc Portfolio là nơi tôi chia sẻ hành trình và những sản phẩm mình đã làm. Tôi vừa tốt nghiệp ngành Công nghệ thông tin – Ngoại ngữ Nhật tại Đại học Bách khoa Đà Nẵng và đang tìm kiếm cơ hội mới.",
   status: "Sẵn sàng cho cơ hội mới",
   location: "Đà Nẵng, Việt Nam",
