@@ -135,6 +135,12 @@ export default async function Page() {
   ];
   const interestIcons = [Code, Cpu, Music];
   const [firstName, ...restName] = t.name.split(" ");
+  // Per-language widths keep every line near-full when the bio is justified.
+  const bioWidth = {
+    en: "max-w-[31.25rem]",
+    vi: "max-w-[28.25rem]",
+    ja: "max-w-[29.25rem]",
+  }[locale];
 
   return (
     <>
@@ -153,10 +159,15 @@ export default async function Page() {
               {restName.join(" ")}
               {t.greetingSuffix}
             </h1>
-            <p className="mt-6 max-w-2xl text-lg leading-relaxed text-balance text-muted">
+            <p className="mt-4 text-base font-medium text-accent sm:text-lg">
+              {t.role}
+            </p>
+            <p
+              className={`mt-5 ${bioWidth} text-base leading-relaxed text-balance text-muted sm:text-lg sm:text-wrap sm:text-justify sm:[text-align-last:center]`}
+            >
               {t.bio}
             </p>
-            <ul className="mt-4 flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm text-muted">
+            <ul className="mt-6 flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm text-muted">
               <li className="flex items-center gap-2">
                 <MapPin aria-hidden className="size-4 shrink-0" />
                 {t.location}
