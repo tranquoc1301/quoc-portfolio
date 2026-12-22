@@ -12,7 +12,8 @@ if ! out=$(bun run lint 2>&1); then
   printf 'bun run lint failed:\n%s\n' "$out" >&2
   exit 2
 fi
-if ! out=$(bunx tsc --noEmit 2>&1); then
+# typegen first: route types such as LayoutProps are not committed.
+if ! out=$({ bunx next typegen && bunx tsc --noEmit; } 2>&1); then
   printf 'tsc --noEmit failed:\n%s\n' "$out" >&2
   exit 2
 fi

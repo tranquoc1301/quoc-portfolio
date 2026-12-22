@@ -11,13 +11,15 @@ Uses the `chrome-devtools` MCP tools (load them with ToolSearch if deferred).
 
 Next.js runs one dev server per project directory, so look for a running one
 first (`curl -sf http://localhost:3000/en`, then port 3457). Reuse it and leave
-it running afterwards. Otherwise start your own in the background:
+it running afterwards and use its port. Otherwise start your own in the
+background:
 
 ```bash
 bun dev --port 3457
 ```
 
-Wait until `curl -sf http://localhost:3457/en` succeeds before opening a page.
+Wait until `curl -sf http://localhost:<port>/en` succeeds, where `<port>` is the
+server you reuse or 3457 for your own, and open pages on that same port.
 
 ## 2. Scope
 

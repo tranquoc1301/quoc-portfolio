@@ -4,6 +4,7 @@
     "allow": [
       "Bash(bun run lint)",
       "Bash(bun run build)",
+      "Bash(bunx next typegen)",
       "Bash(bunx tsc --noEmit)",
       "Bash(git status:*)",
       "Bash(git diff:*)",
