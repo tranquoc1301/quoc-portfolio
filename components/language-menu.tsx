@@ -14,7 +14,7 @@ import { locales, type Locale } from "@/content/i18n";
 const languages: Record<Locale, { name: string; icon: string }> = {
   en: { name: "English", icon: "english.svg" },
   vi: { name: "Tiếng Việt", icon: "vietnamese.svg" },
-  ja: { name: "日本語", icon: "japanese.png" },
+  ja: { name: "日本語", icon: "japanese.svg" },
 };
 
 export function LanguageMenu({

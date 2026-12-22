@@ -3,7 +3,7 @@ import type { Locale, Text } from "./i18n";
 export const profile = {
   email: "tranquoc1301@gmail.com",
   github: "https://github.com/tranquoc1301",
-  cv: "https://canva.link/2kkftwa8sdqxc1p",
+  linkedin: "https://www.linkedin.com/in/quoctran13",
 };
 
 export const projects: {
@@ -26,7 +26,7 @@ export const projects: {
     },
     link: "https://github.com/tranquoc1301/CodeLab",
     image: "/projects/codelab-problems.png",
-    icons: ["react.svg", "typescript.svg", "postgresql.png"],
+    icons: ["react.svg", "typescript.svg", "postgresql.svg"],
     highlights: {
       en: [
         "Write code in the Monaco Editor and get it judged by Judge0, test case by test case.",
@@ -91,20 +91,20 @@ export const skills = {
     ["React", "react.svg"],
     ["Next.js", "nextjs.svg"],
     ["Tailwind CSS", "tailwind.svg"],
-    ["Bootstrap", "bootstrap.png"],
+    ["Bootstrap", "bootstrap.svg"],
   ],
   backend: [
     ["Python", "python.svg"],
-    ["Node.js", "node.png"],
-    ["Express", "express.png"],
-    ["Flask", "flask.png"],
+    ["Node.js", "node.svg"],
+    ["Express", "express.svg"],
+    ["Flask", "flask.svg"],
     ["MySQL", "mysql.svg"],
-    ["PostgreSQL", "postgresql.png"],
+    ["PostgreSQL", "postgresql.svg"],
   ],
   tools: [
     ["Git/GitHub", "github.svg"],
     ["GitLab", "gitlab.svg"],
-    ["VS Code", "vscode.png"],
+    ["VS Code", "vscode.svg"],
     ["Figma", "figma.svg"],
     ["Jira", "jira.svg"],
   ],
@@ -114,15 +114,15 @@ export const skills = {
     ["Kilo Code", "kilo-code.svg"],
   ],
   os: [
-    ["Windows", "windows.png"],
-    ["Linux", "linux.png"],
+    ["Windows", "windows.svg"],
+    ["Linux", "linux.svg"],
   ],
 };
 
 export const spokenLanguages = [
   ["vietnamese", "vietnamese.svg"],
   ["english", "english.svg"],
-  ["japanese", "japanese.png"],
+  ["japanese", "japanese.svg"],
 ] as const;
 
 type Point = { label?: string; text: string };

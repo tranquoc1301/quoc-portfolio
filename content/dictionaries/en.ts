@@ -1,8 +1,9 @@
 export const en = {
   name: "Tran Quoc",
+  tabTitle: "Quoc Portfolio",
   role: "Fullstack Developer",
-  metaDescription: "Danang University of Science and Technology (DUT) Information Technology – Japanese Language graduate seeking new opportunities. Projects, skills and contact.",
-  bio: "Quoc Portfolio is where I share my journey and the things I've built. I recently graduated in Information Technology – Japanese Language from Danang University of Science and Technology, and I'm looking for new opportunities.",
+  metaDescription: "Danang University of Science and Technology (DUT) Information Technology - Japanese Language graduate seeking new opportunities. Projects, skills and contact.",
+  bio: "Quoc Portfolio is where I share my journey and the things I've built. I recently graduated in Information Technology - Japanese Language from Danang University of Science and Technology, and I'm looking for new opportunities.",
   status: "Open to new opportunities",
   location: "Danang, Vietnam",
   nav: {
@@ -17,7 +18,6 @@ export const en = {
   theme: "Theme",
   language: "Language",
   themeNames: { light: "Light", dark: "Dark", system: "System" },
-  cv: "View CV",
   source: "Source code",
   workExperience: "Work experience",
   experienceText: "Work experience at A1 Consulting (Odoo 19) and Sun Asterisk (frontend).",
@@ -44,7 +44,6 @@ export const en = {
   contactText: "I'm always open to new projects, ideas and opportunities.",
   channels: "Contact channels",
   leaveMessage: "Leave a message",
-  locationLabel: "Location",
   contactForm: {
     name: "Full name",
     namePlaceholder: "Your name",

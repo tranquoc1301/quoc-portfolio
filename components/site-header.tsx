@@ -5,7 +5,7 @@ import { ThemeToggle } from "@/components/theme-toggle";
 import { dictionaries } from "@/content/dictionaries";
 import type { Locale } from "@/content/i18n";
 
-const homeSections = ["projects", "about", "skills", "contact"] as const;
+const homeSections = ["about", "projects", "skills", "contact"] as const;
 
 export function SiteHeader({
   locale,
@@ -23,7 +23,7 @@ export function SiteHeader({
     title: t.nav[id],
     href: `${base}#${id}`,
   }));
-  items.splice(1, 0, {
+  items.splice(2, 0, {
     id: "experience",
     title: t.nav.experience,
     href: `/${locale}/experience`,
@@ -41,19 +41,19 @@ export function SiteHeader({
       </a>
 
       <header className="sticky top-0 z-20 border-b border-line bg-bg/90 backdrop-blur">
-        <div className="mx-auto flex w-full max-w-5xl flex-wrap items-center justify-between gap-x-4 px-5 py-2.5 sm:px-8">
+        <div className="mx-auto flex w-full max-w-5xl items-center gap-x-1 px-5 py-2 sm:px-8 md:gap-x-4 md:py-2.5">
           <Link href={`/${locale}`} className="text-lg font-semibold tracking-tight">
             {firstName === "Trần" ? "Quốc" : "Quoc"}{" "}
             <span className="text-accent">Portfolio</span>
           </Link>
-          <div className="order-last w-full md:order-none md:ml-auto md:w-auto">
+          <div className="order-last -mr-2 md:order-none md:mr-0 md:ml-auto">
             <SectionNav
               label={t.nav.label}
               items={items}
               current={page === "home" ? undefined : page}
             />
           </div>
-          <div className="flex items-center gap-1">
+          <div className="ml-auto flex items-center gap-1 md:ml-0">
             <LanguageMenu label={t.language} current={locale} suffix={suffix} />
             <ThemeToggle label={t.theme} names={t.themeNames} />
           </div>

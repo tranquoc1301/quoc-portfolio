@@ -1,9 +1,32 @@
 "use client";
 
+import {
+  Briefcase,
+  Folder,
+  Mail,
+  Menu,
+  User,
+  Wrench,
+  type LucideIcon,
+} from "lucide-react";
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuLinkItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 
-/** Header links that mark the section currently being read. */
+const icons: Record<string, LucideIcon> = {
+  projects: Folder,
+  experience: Briefcase,
+  about: User,
+  skills: Wrench,
+  contact: Mail,
+};
+
+/** Header links that mark the section currently being read. A dropdown on phones. */
 export function SectionNav({
   label,
   items,
@@ -38,25 +61,56 @@ export function SectionNav({
     };
   }, [items, current]);
 
+  const marked = current ?? active;
+  // A bare hash stays a native link; other pages navigate on the client.
+  const anchor = (href: string) => (href.startsWith("#") ? "a" : Link);
+  const mark = (id: string) => (marked === id ? "true" : undefined);
+  const highlight = "aria-current:bg-accent aria-current:text-on-accent";
+
   return (
-    <nav aria-label={label}>
-      <ul className="flex flex-wrap justify-center gap-1">
-        {items.map(({ id, title, href }) => {
-          // A bare hash stays a native link; other pages navigate on the client.
-          const Anchor = href.startsWith("#") ? "a" : Link;
-          return (
-            <li key={id}>
-              <Anchor
-                href={href}
-                aria-current={(current ?? active) === id ? "true" : undefined}
-                className="block rounded-full px-3 py-1.5 text-sm font-medium text-muted hover:text-fg aria-current:bg-accent aria-current:text-on-accent"
+    <>
+      <nav aria-label={label} className="hidden md:block">
+        <ul className="flex gap-1">
+          {items.map(({ id, title, href }) => {
+            const Anchor = anchor(href);
+            return (
+              <li key={id}>
+                <Anchor
+                  href={href}
+                  aria-current={mark(id)}
+                  className={`block rounded-full px-3 py-1.5 text-sm font-medium text-muted hover:text-fg ${highlight}`}
+                >
+                  {title}
+                </Anchor>
+              </li>
+            );
+          })}
+        </ul>
+      </nav>
+      <DropdownMenu modal={false}>
+        <DropdownMenuTrigger aria-label={label} title={label} className="md:hidden">
+          <Menu aria-hidden className="size-5" />
+        </DropdownMenuTrigger>
+        <DropdownMenuContent>
+          {items.map(({ id, title, href }) => {
+            const Anchor = anchor(href);
+            const Icon = icons[id];
+            return (
+              <DropdownMenuLinkItem
+                key={id}
+                render={<Anchor href={href} />}
+                aria-current={mark(id)}
+                closeOnClick
+                // The current item keeps its fill while highlighted, or its text is lost.
+                className={`min-h-11 font-medium ${highlight} aria-current:data-highlighted:bg-accent`}
               >
+                <Icon aria-hidden className="size-4 shrink-0" />
                 {title}
-              </Anchor>
-            </li>
-          );
-        })}
-      </ul>
-    </nav>
+              </DropdownMenuLinkItem>
+            );
+          })}
+        </DropdownMenuContent>
+      </DropdownMenu>
+    </>
   );
 }

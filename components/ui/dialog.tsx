@@ -22,7 +22,8 @@ function DialogContent({
       <DialogPrimitive.Popup
         data-slot="dialog-content"
         className={cn(
-          "fixed top-1/2 left-1/2 z-50 max-h-[88dvh] w-[calc(100%-2rem)] max-w-2xl -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-xl border border-line bg-surface transition-opacity data-ending-style:opacity-0 data-starting-style:opacity-0",
+          // A bottom sheet on phones, a centred window from sm up.
+          "fixed inset-x-0 bottom-0 z-50 max-h-[88dvh] w-full overflow-y-auto overscroll-contain rounded-t-2xl border border-line bg-surface transition data-ending-style:opacity-0 data-starting-style:opacity-0 max-sm:data-ending-style:translate-y-10 max-sm:data-starting-style:translate-y-10 motion-reduce:transition-none sm:top-1/2 sm:right-auto sm:bottom-auto sm:left-1/2 sm:w-[calc(100%-2rem)] sm:max-w-2xl sm:-translate-x-1/2 sm:-translate-y-1/2 sm:rounded-xl",
           className,
         )}
         {...props}
