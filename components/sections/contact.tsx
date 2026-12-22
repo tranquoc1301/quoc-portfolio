@@ -1,4 +1,4 @@
-import { ArrowUpRight, Code, Mail, MapPin } from "lucide-react";
+import { ArrowUpRight, Mail } from "lucide-react";
 import { ContactForm } from "@/components/contact-form";
 import { CopyButton } from "@/components/copy-button";
 import { Section } from "@/components/sections/section";
@@ -14,13 +14,13 @@ export function Contact({ locale }: { locale: Locale }) {
 
   return (
     <Section id="contact" title={t.nav.contact} text={t.contactText}>
-      <div className="grid items-start gap-6 md:grid-cols-2">
+      <div className="grid grid-cols-1 items-start gap-6 md:grid-cols-2">
         <div>
           <h3 className="text-lg font-semibold">{t.channels}</h3>
           <ul className="mt-5 space-y-4">
             <li className={`${card} flex items-center gap-2 pr-3 hover:border-accent`}>
               <a href={`mailto:${profile.email}`} className={channel}>
-                <ChannelText icon={<Mail aria-hidden className="size-5" />} title="Email" text={profile.email} />
+                <ChannelText icon={<Mail aria-hidden className="size-6" />} title="Email" text={profile.email} />
               </a>
               <CopyButton
                 value={profile.email}
@@ -31,23 +31,35 @@ export function Contact({ locale }: { locale: Locale }) {
             </li>
             <li className={`${card} hover:border-accent`}>
               <a href={profile.github} {...external} className={channel}>
-                <ChannelText icon={<Code aria-hidden className="size-5" />} title="GitHub" text={profile.github.replace("https://", "")} />
+                <ChannelText icon={<Logo src="/icons/github.svg" className="bg-fg" />} title="GitHub" text={profile.github.replace("https://", "")} />
                 <ArrowUpRight aria-hidden className="ml-auto size-4 shrink-0 text-muted" />
               </a>
             </li>
-            <li className={`${card} flex`}>
-              <div className={channel}>
-                <ChannelText icon={<MapPin aria-hidden className="size-5" />} title={t.locationLabel} text={t.location} />
-              </div>
+            <li className={`${card} hover:border-accent`}>
+              <a href={profile.linkedin} {...external} className={channel}>
+                <ChannelText icon={<Logo src="/icons/linkedin.svg" className="bg-linkedin" />} title="LinkedIn" text={profile.linkedin.replace("https://www.", "")} />
+                <ArrowUpRight aria-hidden className="ml-auto size-4 shrink-0 text-muted" />
+              </a>
             </li>
           </ul>
         </div>
-        <div className={`${card} p-6 sm:p-8`}>
+        <div className={`${card} p-5 sm:p-8`}>
           <h3 className="text-lg font-semibold">{t.leaveMessage}</h3>
           <ContactForm labels={t.contactForm} />
         </div>
       </div>
     </Section>
+  );
+}
+
+// The logo's shape filled with its brand color, adjusted for each theme.
+function Logo({ src, className }: { src: string; className: string }) {
+  return (
+    <span
+      aria-hidden
+      className={`size-6 mask-contain mask-center mask-no-repeat ${className}`}
+      style={{ maskImage: `url(${src})` }}
+    />
   );
 }
 
@@ -62,7 +74,7 @@ function ChannelText({
 }) {
   return (
     <>
-      <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-accent/10 text-accent">
+      <span className="grid size-8 shrink-0 place-items-center text-accent">
         {icon}
       </span>
       <span className="min-w-0">

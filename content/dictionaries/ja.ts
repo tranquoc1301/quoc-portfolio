@@ -2,9 +2,10 @@ import type { Dictionary } from "./en";
 
 export const ja: Dictionary = {
   name: "Tran Quoc",
+  tabTitle: "Quoc Portfolio",
   role: "フルスタックエンジニア",
   metaDescription: "ダナン工科大学（DUT）の情報技術・日本語コースを卒業し、新しい機会を探しています。プロジェクト、スキル、連絡先を掲載しています。",
-  bio: "Quoc Portfolioは、これまでの歩みと取り組んできたことを紹介するサイトです。ダナン工科大学の情報技術・日本語コースを卒業し、現在は新しい機会を探しています。",
+  bio: "Quoc Portfolio は、これまでの歩みと取り組んできたことを紹介するサイトです。ダナン工科大学の情報技術・日本語コースを卒業し、現在は新しい機会を探しています。",
   status: "新しい機会を探しています",
   location: "ベトナム・ダナン",
   nav: {
@@ -19,7 +20,6 @@ export const ja: Dictionary = {
   theme: "テーマ",
   language: "言語",
   themeNames: { light: "ライト", dark: "ダーク", system: "システム" },
-  cv: "CVを見る",
   source: "ソースコード",
   workExperience: "職務経歴",
   experienceText: "A1 Consulting（Odoo 19）とSun Asterisk（フロントエンド）での職務経歴。",
@@ -46,7 +46,6 @@ export const ja: Dictionary = {
   contactText: "新しいプロジェクトやアイデア、お仕事の機会がありましたら、お気軽にご連絡ください。",
   channels: "連絡方法",
   leaveMessage: "メッセージを送る",
-  locationLabel: "所在地",
   contactForm: {
     name: "お名前",
     namePlaceholder: "お名前を入力",

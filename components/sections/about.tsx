@@ -11,16 +11,18 @@ export function About({ locale }: { locale: Locale }) {
 
   return (
     <Section id="about" title={t.nav.about} text={t.about}>
-      <ul className="grid gap-6 sm:grid-cols-3">
+      <ul className="grid gap-3 sm:grid-cols-3 sm:gap-6">
         {t.interests.map(([title, text], i) => {
           const Icon = interestIcons[i];
           return (
-            <li key={title} className={`${card} p-6 text-center`}>
-              <span className="mx-auto grid size-12 place-items-center rounded-full bg-accent/10 text-accent">
-                <Icon aria-hidden className="size-6" />
+            <li key={title} className={`${card} flex gap-4 p-4 sm:block sm:p-6 sm:text-center`}>
+              <span className="grid size-11 shrink-0 place-items-center sm:mx-auto sm:size-12 rounded-full bg-accent/10 text-accent">
+                <Icon aria-hidden className="size-5 sm:size-6" />
               </span>
-              <h3 className="mt-4 font-semibold">{title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-muted">{text}</p>
+              <div>
+                <h3 className="font-semibold sm:mt-4">{title}</h3>
+                <p className="mt-1 text-sm leading-relaxed text-muted sm:mt-2">{text}</p>
+              </div>
             </li>
           );
         })}

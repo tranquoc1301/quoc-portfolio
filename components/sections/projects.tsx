@@ -26,8 +26,8 @@ export function Projects({ locale }: { locale: Locale }) {
 
   return (
     <Section id="projects" title={t.nav.projects} text={t.projectsText}>
-      <ul className="grid gap-6 md:grid-cols-2">
-        {projects.map((project, index) => (
+      <ul className="grid gap-4 sm:gap-6 md:grid-cols-2">
+        {projects.map((project) => (
           <li
             key={project.link}
             className={`${card} flex flex-col overflow-hidden hover:border-accent`}
@@ -39,9 +39,6 @@ export function Projects({ locale }: { locale: Locale }) {
                   alt={project.title[locale]}
                   width={1280}
                   height={800}
-                  loading="eager"
-                  // The first screenshot is the largest contentful paint.
-                  fetchPriority={index === 0 ? "high" : undefined}
                   sizes="(min-width: 768px) 30rem, 100vw"
                   className="size-full object-cover object-top"
                 />
@@ -68,7 +65,7 @@ export function Projects({ locale }: { locale: Locale }) {
                 </div>
               )}
             </div>
-            <div className="flex flex-1 flex-col p-6">
+            <div className="flex flex-1 flex-col p-5 sm:p-6">
               <ProjectBody project={project} locale={locale} />
             </div>
           </li>
@@ -123,7 +120,7 @@ function ProjectBody({
                 className="h-auto w-full border-b border-line"
               />
             )}
-            <div className="p-6 sm:p-8">
+            <div className="p-5 sm:p-8">
               <DialogTitle className="pr-10">
                 {project.title[locale]}
               </DialogTitle>

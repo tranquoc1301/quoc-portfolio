@@ -23,6 +23,8 @@ export async function generateMetadata(): Promise<Metadata> {
       title: `${t.name} — ${t.role}`,
       description: t.metaDescription,
     }),
+    // Short in the browser tab; social previews keep the name and role.
+    title: t.tabTitle,
   };
 }
 

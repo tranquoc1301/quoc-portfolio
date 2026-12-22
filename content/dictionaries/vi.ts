@@ -2,9 +2,10 @@ import type { Dictionary } from "./en";
 
 export const vi: Dictionary = {
   name: "Trần Quốc",
+  tabTitle: "Quốc Portfolio",
   role: "Fullstack Developer",
-  metaDescription: "Tốt nghiệp ngành Công nghệ thông tin – Ngoại ngữ Nhật tại Đại học Bách khoa Đà Nẵng (DUT), đang tìm kiếm cơ hội mới. Dự án, kỹ năng và liên hệ.",
-  bio: "Quoc Portfolio là nơi tôi chia sẻ hành trình và những sản phẩm mình đã làm. Tôi vừa tốt nghiệp ngành Công nghệ thông tin – Ngoại ngữ Nhật tại Đại học Bách khoa Đà Nẵng và đang tìm kiếm cơ hội mới.",
+  metaDescription: "Tốt nghiệp ngành Công nghệ thông tin - Ngoại ngữ Nhật tại Đại học Bách khoa Đà Nẵng (DUT), đang tìm kiếm cơ hội mới. Dự án, kỹ năng và liên hệ.",
+  bio: "Quoc Portfolio là nơi tôi chia sẻ hành trình và những sản phẩm mình đã làm. Tôi vừa tốt nghiệp ngành Công nghệ thông tin - Ngoại ngữ Nhật tại Đại học Bách khoa Đà Nẵng và đang tìm kiếm cơ hội mới.",
   status: "Sẵn sàng cho cơ hội mới",
   location: "Đà Nẵng, Việt Nam",
   nav: {
@@ -19,7 +20,6 @@ export const vi: Dictionary = {
   theme: "Giao diện",
   language: "Ngôn ngữ",
   themeNames: { light: "Sáng", dark: "Tối", system: "Theo hệ thống" },
-  cv: "Xem CV",
   source: "Mã nguồn",
   workExperience: "Kinh nghiệm làm việc",
   experienceText: "Kinh nghiệm làm việc tại A1 Consulting (Odoo 19) và Sun Asterisk (frontend).",
@@ -46,7 +46,6 @@ export const vi: Dictionary = {
   contactText: "Tôi luôn sẵn sàng cho dự án mới, ý tưởng và cơ hội hợp tác.",
   channels: "Kênh liên hệ",
   leaveMessage: "Để lại tin nhắn",
-  locationLabel: "Địa điểm",
   contactForm: {
     name: "Họ và tên",
     namePlaceholder: "Tên của bạn",

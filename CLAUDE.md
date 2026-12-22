@@ -45,7 +45,7 @@ There is no test runner. After changes, run `bun run lint` and `bun run build` t
 - When adding or editing content, update **all three languages** (en, vi, ja). A new key in `Dictionary` must also be added to `vi.ts` and `ja.ts`.
 - Adding a locale: edit `content/i18n.ts` and `content/dictionaries/index.ts`, add the new `content/dictionaries/<locale>.ts`, add its name and icon in `components/language-menu.tsx`, add its Open Graph locale to `ogLocales` in `content/seo.ts`, and translate every `Text` value in `content/site.ts`; `proxy.ts` picks it up automatically.
 - Import alias: `@/` points to the repo root (e.g. `@/content/site`).
-- Colors use the tokens in `@theme` in `app/globals.css` (`bg`, `surface`, `fg`, `muted`, `line`, `accent`, `on-accent`) with `light-dark()`, plus `overlay` (modal backdrop, the same in both themes). Do not hardcode colors.
+- Colors use the tokens in `@theme` in `app/globals.css` (`bg`, `surface`, `fg`, `muted`, `line`, `accent`, `on-accent`, `linkedin`) with `light-dark()`, plus `overlay` (modal backdrop) and `tile` (white behind logos), both the same in both themes. Do not hardcode colors.
 - Keep the UI minimal; ask before adding a new UI library (`lucide-react` for icons and shadcn/ui on `@base-ui/react` are already available).
 - Put new project images in `public/projects/` and reference them through the `image` field in `content/site.ts`.
 

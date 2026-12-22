@@ -30,13 +30,13 @@ export default async function ExperiencePage() {
     <>
       <SiteHeader locale={locale} page="experience" />
 
-      <main id="main-experience" className="mx-auto w-full max-w-3xl px-5 py-14 sm:px-8">
+      <main id="main-experience" className="mx-auto w-full max-w-3xl px-5 py-8 sm:px-8 sm:py-14">
         <h1 className="text-2xl font-semibold tracking-wide uppercase sm:text-3xl">
           {t.workExperience}
         </h1>
 
         {experience.map((job) => (
-          <article key={job.company} className="mt-8 border-b border-accent/40 pb-8">
+          <article key={job.company} className="mt-6 border-b border-accent/40 pb-6 sm:mt-8 sm:pb-8">
             <div className="flex items-center gap-4">
               {job.logo && (
                 // White backing keeps the dark lettering visible in dark mode.
@@ -52,10 +52,10 @@ export default async function ExperiencePage() {
                 <h2 className="text-lg font-semibold uppercase">
                   {job.company}
                 </h2>
-                <div className="mt-1 flex items-center gap-3">
+                <div className="mt-1 sm:flex sm:items-center sm:gap-3">
                   <p>{job.role}</p>
-                  <span aria-hidden className="h-px min-w-4 flex-1 bg-accent/40" />
-                  <p className="font-semibold whitespace-nowrap">
+                  <span aria-hidden className="hidden h-px min-w-4 flex-1 bg-accent/40 sm:block" />
+                  <p className="text-sm font-semibold whitespace-nowrap text-muted sm:text-base sm:text-fg">
                     {job.period[locale]}
                   </p>
                 </div>
@@ -65,7 +65,7 @@ export default async function ExperiencePage() {
             {job.intro && (
               <p className="mt-4 leading-relaxed">{job.intro[locale]}</p>
             )}
-            <ul className="mt-3 list-disc space-y-2 pl-6 leading-relaxed">
+            <ul className="mt-3 list-disc space-y-2 pl-5 sm:pl-6 leading-relaxed">
               {job.points[locale].map((point) => (
                 <li key={point.text}>
                   {point.label && (

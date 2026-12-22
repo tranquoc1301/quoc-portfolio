@@ -28,7 +28,7 @@ export default async function Page() {
           jobTitle: t.role,
           description: t.metaDescription,
           url: `${siteUrl}/${locale}`,
-          sameAs: [profile.github],
+          sameAs: [profile.github, profile.linkedin],
           address: {
             "@type": "PostalAddress",
             addressLocality: "Da Nang",
@@ -45,8 +45,8 @@ export default async function Page() {
 
       <main id="main-home">
         <Hero locale={locale} />
-        <Projects locale={locale} />
         <About locale={locale} />
+        <Projects locale={locale} />
         <Skills locale={locale} />
         <Contact locale={locale} />
       </main>
