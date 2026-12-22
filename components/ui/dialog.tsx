@@ -1,25 +1,32 @@
 "use client";
 
-// Based on the shadcn/ui Dialog (Base UI), restyled with this site's tokens.
 import { Dialog as DialogPrimitive } from "@base-ui/react/dialog";
+import { cn } from "cn";
 import { X } from "lucide-react";
 
-export const Dialog = DialogPrimitive.Root;
-export const DialogTrigger = DialogPrimitive.Trigger;
-export const DialogTitle = DialogPrimitive.Title;
-export const DialogDescription = DialogPrimitive.Description;
+const Dialog = DialogPrimitive.Root;
+const DialogTrigger = DialogPrimitive.Trigger;
 
-export function DialogContent({
+function DialogContent({
+  className,
   closeLabel,
   children,
-}: {
-  closeLabel: string;
-  children: React.ReactNode;
-}) {
+  ...props
+}: DialogPrimitive.Popup.Props & { closeLabel: string }) {
   return (
     <DialogPrimitive.Portal>
-      <DialogPrimitive.Backdrop className="fixed inset-0 z-40 bg-black/60 transition-opacity data-ending-style:opacity-0 data-starting-style:opacity-0" />
-      <DialogPrimitive.Popup className="fixed top-1/2 left-1/2 z-50 max-h-[88dvh] w-[calc(100%-2rem)] max-w-2xl -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-xl border border-line bg-surface transition-opacity data-ending-style:opacity-0 data-starting-style:opacity-0">
+      <DialogPrimitive.Backdrop
+        data-slot="dialog-overlay"
+        className="fixed inset-0 z-40 bg-overlay/60 transition-opacity data-ending-style:opacity-0 data-starting-style:opacity-0"
+      />
+      <DialogPrimitive.Popup
+        data-slot="dialog-content"
+        className={cn(
+          "fixed top-1/2 left-1/2 z-50 max-h-[88dvh] w-[calc(100%-2rem)] max-w-2xl -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-xl border border-line bg-surface transition-opacity data-ending-style:opacity-0 data-starting-style:opacity-0",
+          className,
+        )}
+        {...props}
+      >
         <div className="sticky top-0 z-10 flex h-0 justify-end">
           <DialogPrimitive.Close
             aria-label={closeLabel}
@@ -33,3 +40,28 @@ export function DialogContent({
     </DialogPrimitive.Portal>
   );
 }
+
+function DialogTitle({ className, ...props }: DialogPrimitive.Title.Props) {
+  return (
+    <DialogPrimitive.Title
+      data-slot="dialog-title"
+      className={cn("text-2xl font-semibold tracking-tight", className)}
+      {...props}
+    />
+  );
+}
+
+function DialogDescription({
+  className,
+  ...props
+}: DialogPrimitive.Description.Props) {
+  return (
+    <DialogPrimitive.Description
+      data-slot="dialog-description"
+      className={cn("leading-relaxed text-muted", className)}
+      {...props}
+    />
+  );
+}
+
+export { Dialog, DialogContent, DialogDescription, DialogTitle, DialogTrigger };

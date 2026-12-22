@@ -3,14 +3,12 @@
 import { Check, Monitor, Moon, Sun } from "lucide-react";
 import { useLayoutEffect, useState } from "react";
 import {
-  Menu,
-  MenuContent,
-  MenuRadioGroup,
-  MenuRadioItem,
-  MenuTrigger,
-  menuItem,
-  menuTrigger,
-} from "@/components/ui/menu";
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuRadioGroup,
+  DropdownMenuRadioItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 
 const options = [
   ["light", Sun],
@@ -55,27 +53,27 @@ export function ThemeToggle({
   }
 
   return (
-    <Menu
+    <DropdownMenu
       modal={false}
       onOpenChange={(open) => {
         if (open) setTheme(document.documentElement.dataset.theme ?? "system");
       }}
     >
-      <MenuTrigger aria-label={label} title={label} className={menuTrigger}>
+      <DropdownMenuTrigger aria-label={label} title={label}>
         <Sun aria-hidden className="size-4 dark:hidden" />
         <Moon aria-hidden className="hidden size-4 dark:block" />
-      </MenuTrigger>
-      <MenuContent>
-        <MenuRadioGroup value={theme} onValueChange={select}>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent>
+        <DropdownMenuRadioGroup value={theme} onValueChange={select}>
           {options.map(([value, Icon]) => (
-            <MenuRadioItem key={value} value={value} closeOnClick className={menuItem}>
+            <DropdownMenuRadioItem key={value} value={value} closeOnClick>
               <Icon aria-hidden className="size-4" />
               {names[value]}
               {value === theme && <Check aria-hidden className="ml-auto size-4 text-accent" />}
-            </MenuRadioItem>
+            </DropdownMenuRadioItem>
           ))}
-        </MenuRadioGroup>
-      </MenuContent>
-    </Menu>
+        </DropdownMenuRadioGroup>
+      </DropdownMenuContent>
+    </DropdownMenu>
   );
 }
