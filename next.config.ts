@@ -3,6 +3,8 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   experimental: {
     agentFeedback: true,
+    // The Tailwind output is small, so inline it instead of blocking on a request.
+    inlineCss: true,
     globalNotFound: true,
   },
   cacheComponents: true,

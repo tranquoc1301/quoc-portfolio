@@ -11,14 +11,14 @@ Built with Next.js 16 (App Router), React 19, Tailwind CSS 4 and TypeScript, and
 - Contact form that sends real email through Gmail SMTP (nodemailer), with a honeypot field, validation and in-memory rate limiting.
 - Full SEO setup: metadata, canonical URLs, hreflang, Open Graph, Twitter cards, sitemap, robots and JSON-LD.
 - Localized 404 and error pages.
-- Light and dark themes through `light-dark()` and the color tokens in `app/globals.css`.
+- Light and dark themes that follow the OS setting until the visitor picks one with the theme toggle, using `light-dark()` and the color tokens in `app/globals.css`.
 
 ## Tech stack
 
 - [Next.js 16](https://nextjs.org) (App Router, Cache Components, Partial Prefetching)
 - React 19, TypeScript
 - Tailwind CSS 4 (through `@tailwindcss/turbopack`)
-- [Base UI](https://base-ui.com) (`@base-ui/react`) and [lucide-react](https://lucide.dev)
+- [shadcn/ui](https://ui.shadcn.com) on [Base UI](https://base-ui.com), [cn](https://github.com/shadcn-ui/cn) for class merging, and [lucide-react](https://lucide.dev)
 - nodemailer
 
 ## Getting started
@@ -60,10 +60,12 @@ If `GMAIL_USER` or `GMAIL_APP_PASSWORD` is missing, the contact form returns the
 app/[lang]/          Locale pages (home, experience, layout, error)
 app/actions.ts       Server action for the contact form
 app/global-*.tsx     Global 404 and error pages
+app/sitemap.ts       Sitemap (robots.ts sits beside it)
 components/          Shared components
 components/sections/ Home page sections (server components)
-components/ui/       Wrappers around @base-ui/react and shared Tailwind classes
+components/ui/       shadcn/ui components and shared Tailwind classes
 content/             Content: site.ts, seo.ts, i18n.ts, dictionaries/{en,vi,ja}.ts
+lib/utils.ts         `cn` re-export used by the shadcn/ui alias
 public/projects/     Project screenshots
 public/icons/        Technology icons
 proxy.ts             Locale redirect
@@ -74,7 +76,7 @@ proxy.ts             Locale redirect
 - Every displayed string must exist in all three languages (en, vi, ja). Content data lives in `content/site.ts`; UI strings live in `content/dictionaries/`.
 - A new key in `Dictionary` (defined in `en.ts`) must also be added to `vi.ts` and `ja.ts`.
 - Put project images in `public/projects/` and reference them through the `image` field in `content/site.ts`.
-- To add a locale: edit `content/i18n.ts` and `content/dictionaries/index.ts`, create `content/dictionaries/<locale>.ts`, add its name and icon in `components/language-menu.tsx`, and translate every `Text` value in `content/site.ts`. `proxy.ts` picks the new locale up automatically.
+- To add a locale: edit `content/i18n.ts` and `content/dictionaries/index.ts`, create `content/dictionaries/<locale>.ts`, add its name and icon in `components/language-menu.tsx`, add its Open Graph locale to `ogLocales` in `content/seo.ts`, and translate every `Text` value in `content/site.ts`. `proxy.ts` picks the new locale up automatically.
 
 ## Deployment
 

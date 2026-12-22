@@ -3,13 +3,11 @@
 import { Check } from "lucide-react";
 import Image from "next/image";
 import {
-  Menu,
-  MenuContent,
-  MenuLinkItem,
-  MenuTrigger,
-  menuItem,
-  menuTrigger,
-} from "@/components/ui/menu";
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuLinkItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 import { locales, type Locale } from "@/content/i18n";
 
 // Each language is named in itself, so it can be found from either version.
@@ -29,27 +27,30 @@ export function LanguageMenu({
   suffix: string;
 }) {
   return (
-    <Menu modal={false}>
-      <MenuTrigger aria-label={label} title={label} className={menuTrigger}>
+    <DropdownMenu modal={false}>
+      <DropdownMenuTrigger
+        aria-label={`${label}: ${current.toUpperCase()}`}
+        title={label}
+      >
         {current.toUpperCase()}
-      </MenuTrigger>
-      <MenuContent>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent>
         {locales.map((locale) => (
-          <MenuLinkItem
+          <DropdownMenuLinkItem
             key={locale}
             href={`/${locale}${suffix}`}
             hrefLang={locale}
             lang={locale}
             aria-current={locale === current ? "true" : undefined}
             closeOnClick
-            className={menuItem}
+           
           >
             <Image src={`/icons/${languages[locale].icon}`} alt="" width={16} height={16} className="size-4 object-contain" />
             {languages[locale].name}
             {locale === current && <Check aria-hidden className="ml-auto size-4 text-accent" />}
-          </MenuLinkItem>
+          </DropdownMenuLinkItem>
         ))}
-      </MenuContent>
-    </Menu>
+      </DropdownMenuContent>
+    </DropdownMenu>
   );
 }
