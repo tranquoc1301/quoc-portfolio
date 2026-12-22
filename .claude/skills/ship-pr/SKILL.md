@@ -12,7 +12,8 @@ Stop and report if a step fails and you cannot fix it. Never merge the PR.
    task; ask about unrelated changes. Never commit `.env`.
 2. **Branch.** On `main`, or on a branch whose PR is already merged, create
    `<type>/<short-slug>` from `origin/main`.
-3. **Check.** `bun run lint`, `bunx tsc --noEmit`, `bun run build`.
+3. **Check.** `bun run lint`, `bunx next typegen`, `bunx tsc --noEmit`,
+   `bun run build`.
 4. **UI.** If visitors can see the change, run the `ui-check` skill.
 5. **Docs.** Update `CLAUDE.md` or `README.md` if the change makes them wrong.
 6. **Commit.** Conventional Commits in English (`feat:`, `fix:`, `refactor:`,
