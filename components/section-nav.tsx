@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useState } from "react";
 
 /** Header links that mark the section currently being read. */
@@ -40,17 +41,21 @@ export function SectionNav({
   return (
     <nav aria-label={label}>
       <ul className="flex flex-wrap justify-center gap-1">
-        {items.map(({ id, title, href }) => (
-          <li key={id}>
-            <a
-              href={href}
-              aria-current={(current ?? active) === id ? "true" : undefined}
-              className="block rounded-full px-3 py-1.5 text-sm font-medium text-muted hover:text-fg aria-current:bg-accent aria-current:text-on-accent"
-            >
-              {title}
-            </a>
-          </li>
-        ))}
+        {items.map(({ id, title, href }) => {
+          // A bare hash stays a native link; other pages navigate on the client.
+          const Anchor = href.startsWith("#") ? "a" : Link;
+          return (
+            <li key={id}>
+              <Anchor
+                href={href}
+                aria-current={(current ?? active) === id ? "true" : undefined}
+                className="block rounded-full px-3 py-1.5 text-sm font-medium text-muted hover:text-fg aria-current:bg-accent aria-current:text-on-accent"
+              >
+                {title}
+              </Anchor>
+            </li>
+          );
+        })}
       </ul>
     </nav>
   );

@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { LanguageMenu } from "@/components/language-menu";
 import { SectionNav } from "@/components/section-nav";
 import { ThemeToggle } from "@/components/theme-toggle";
@@ -33,7 +34,7 @@ export function SiteHeader({
   return (
     <>
       <a
-        href="#main"
+        href={`#main-${page}`}
         className="sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-30 focus:rounded-full focus:bg-surface focus:px-4 focus:py-2"
       >
         {t.skip}
@@ -41,10 +42,10 @@ export function SiteHeader({
 
       <header className="sticky top-0 z-20 border-b border-line bg-bg/90 backdrop-blur">
         <div className="mx-auto flex w-full max-w-5xl flex-wrap items-center justify-between gap-x-4 px-5 py-2.5 sm:px-8">
-          <a href={`/${locale}`} className="text-lg font-semibold tracking-tight">
+          <Link href={`/${locale}`} className="text-lg font-semibold tracking-tight">
             {firstName === "Trần" ? "Quốc" : "Quoc"}{" "}
             <span className="text-accent">Portfolio</span>
-          </a>
+          </Link>
           <div className="order-last w-full md:order-none md:ml-auto md:w-auto">
             <SectionNav
               label={t.nav.label}

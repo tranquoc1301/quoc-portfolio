@@ -30,7 +30,7 @@ export default async function ExperiencePage() {
     <>
       <SiteHeader locale={locale} page="experience" />
 
-      <main id="main" className="mx-auto w-full max-w-3xl px-5 py-14 sm:px-8">
+      <main id="main-experience" className="mx-auto w-full max-w-3xl px-5 py-14 sm:px-8">
         <h1 className="text-2xl font-semibold tracking-wide uppercase sm:text-3xl">
           {t.workExperience}
         </h1>

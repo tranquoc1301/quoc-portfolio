@@ -31,7 +31,12 @@ export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
   if (!isLocale(locale)) notFound();
 
   return (
-    <html lang={locale} className={font.variable} suppressHydrationWarning>
+    <html
+      lang={locale}
+      className={font.variable}
+      data-scroll-behavior="smooth"
+      suppressHydrationWarning
+    >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
