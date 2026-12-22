@@ -43,7 +43,7 @@ export default async function Page() {
       />
       <SiteHeader locale={locale} page="home" />
 
-      <main id="main">
+      <main id="main-home">
         <Hero locale={locale} />
         <Projects locale={locale} />
         <About locale={locale} />
