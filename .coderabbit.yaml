@@ -5,6 +5,7 @@ reviews:
     - "!bun.lock"
     - "!tsconfig.tsbuildinfo"
     - "!public/**"
+    - "!.agents/**"
   path_instructions:
     - path: "content/**"
       instructions: |
