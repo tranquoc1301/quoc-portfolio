@@ -40,6 +40,5 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
-
-# agent folders
-.agents
+# machine-local Claude Code settings
+.claude/settings.local.json
