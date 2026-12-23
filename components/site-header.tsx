@@ -40,7 +40,7 @@ export function SiteHeader({
         {t.skip}
       </a>
 
-      <header className="sticky top-0 z-20 border-b border-line bg-bg/90 backdrop-blur">
+      <header className="sticky top-0 z-20 border-b border-line bg-bg/90 backdrop-blur has-[[data-slot=section-nav-trigger][data-popup-open]]:bg-bg">
         <div className="mx-auto flex w-full max-w-5xl items-center gap-x-1 px-5 py-2 sm:px-8 md:gap-x-4 md:py-2.5">
           <Link href={`/${locale}`} className="text-lg font-semibold tracking-tight">
             {firstName === "Trần" ? "Quốc" : "Quoc"}{" "}
