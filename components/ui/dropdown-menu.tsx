@@ -42,6 +42,37 @@ function DropdownMenuContent({ className, ...props }: MenuPrimitive.Popup.Props)
   );
 }
 
+/** A full-width panel that slides out from under `anchor`, over a dimmed page. */
+function DropdownMenuPanel({
+  className,
+  anchor,
+  ...props
+}: MenuPrimitive.Popup.Props & Pick<MenuPrimitive.Positioner.Props, "anchor">) {
+  return (
+    <MenuPrimitive.Portal>
+      {/* Both layers stay below the header (z-20), so its buttons keep working. */}
+      <MenuPrimitive.Backdrop
+        data-slot="dropdown-menu-overlay"
+        className="fixed inset-0 z-10 touch-none bg-overlay/50 transition-opacity duration-200 data-ending-style:opacity-0 data-starting-style:opacity-0 motion-reduce:transition-none md:hidden"
+      />
+      <MenuPrimitive.Positioner
+        anchor={anchor}
+        collisionPadding={0}
+        className="z-10 w-(--anchor-width) md:hidden"
+      >
+        <MenuPrimitive.Popup
+          data-slot="dropdown-menu-panel"
+          className={cn(
+            "max-h-(--available-height) overflow-y-auto overscroll-contain rounded-b-2xl border-b border-line bg-surface p-2.5 shadow-lg outline-none transition-[translate,opacity] duration-200 data-ending-style:-translate-y-3 data-ending-style:opacity-0 data-starting-style:-translate-y-3 data-starting-style:opacity-0 motion-reduce:transition-none sm:px-5.5",
+            className,
+          )}
+          {...props}
+        />
+      </MenuPrimitive.Positioner>
+    </MenuPrimitive.Portal>
+  );
+}
+
 function DropdownMenuLinkItem({
   className,
   ...props
@@ -72,6 +103,7 @@ export {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuLinkItem,
+  DropdownMenuPanel,
   DropdownMenuRadioGroup,
   DropdownMenuRadioItem,
   DropdownMenuTrigger,

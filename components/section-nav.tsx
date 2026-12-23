@@ -1,20 +1,22 @@
 "use client";
 
 import {
+  ArrowRight,
   Briefcase,
   Folder,
   Mail,
   Menu,
   User,
   Wrench,
+  X,
   type LucideIcon,
 } from "lucide-react";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   DropdownMenu,
-  DropdownMenuContent,
   DropdownMenuLinkItem,
+  DropdownMenuPanel,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 
@@ -26,7 +28,7 @@ const icons: Record<string, LucideIcon> = {
   contact: Mail,
 };
 
-/** Header links that mark the section currently being read. A dropdown on phones. */
+/** Header links that mark the section currently being read. A panel under the header on phones. */
 export function SectionNav({
   label,
   items,
@@ -38,6 +40,9 @@ export function SectionNav({
   current?: string;
 }) {
   const [active, setActive] = useState<string>();
+  const trigger = useRef<HTMLButtonElement>(null);
+  // Set while a menu opened from the keyboard has not focused an item yet.
+  const openedByKey = useRef(false);
 
   useEffect(() => {
     if (current) return;
@@ -65,7 +70,6 @@ export function SectionNav({
   // A bare hash stays a native link; other pages navigate on the client.
   const anchor = (href: string) => (href.startsWith("#") ? "a" : Link);
   const mark = (id: string) => (marked === id ? "true" : undefined);
-  const highlight = "aria-current:bg-accent aria-current:text-on-accent";
 
   return (
     <>
@@ -78,7 +82,7 @@ export function SectionNav({
                 <Anchor
                   href={href}
                   aria-current={mark(id)}
-                  className={`block rounded-full px-3 py-1.5 text-sm font-medium text-muted hover:text-fg ${highlight}`}
+                  className="block rounded-full px-3 py-1.5 text-sm font-medium text-muted hover:text-fg aria-current:bg-accent aria-current:text-on-accent"
                 >
                   {title}
                 </Anchor>
@@ -87,11 +91,35 @@ export function SectionNav({
           })}
         </ul>
       </nav>
-      <DropdownMenu modal={false}>
-        <DropdownMenuTrigger aria-label={label} title={label} className="md:hidden">
-          <Menu aria-hidden className="size-5" />
+      <DropdownMenu
+        modal={false}
+        onOpenChange={(open, { event }) => {
+          // Enter and Space reach the trigger as a click with no pointer (detail 0).
+          openedByKey.current =
+            open &&
+            (event instanceof KeyboardEvent ||
+              (event instanceof MouseEvent && event.detail === 0));
+        }}
+      >
+        <DropdownMenuTrigger
+          ref={trigger}
+          data-slot="section-nav-trigger"
+          aria-label={label}
+          title={label}
+          className="group size-11 md:hidden"
+        >
+          <Menu aria-hidden className="size-5 group-data-popup-open:hidden" />
+          <X aria-hidden className="hidden size-5 group-data-popup-open:block" />
         </DropdownMenuTrigger>
-        <DropdownMenuContent>
+        <DropdownMenuPanel
+          anchor={() => trigger.current?.closest("header") ?? null}
+          // Base UI starts on the first item; start on the current one instead.
+          onFocus={({ target, currentTarget }) => {
+            if (!openedByKey.current || target === currentTarget) return;
+            openedByKey.current = false;
+            currentTarget.querySelector<HTMLElement>("[aria-current]")?.focus();
+          }}
+        >
           {items.map(({ id, title, href }) => {
             const Anchor = anchor(href);
             const Icon = icons[id];
@@ -101,15 +129,19 @@ export function SectionNav({
                 render={<Anchor href={href} />}
                 aria-current={mark(id)}
                 closeOnClick
-                // The current item keeps its fill while highlighted, or its text is lost.
-                className={`min-h-11 font-medium ${highlight} aria-current:data-highlighted:bg-accent`}
+                // The ring sits inside, so it does not cover the items next to it.
+                className="min-h-13 gap-3 text-base font-medium -outline-offset-2! aria-current:bg-accent/10 aria-current:text-accent aria-current:data-highlighted:bg-accent/15"
               >
-                <Icon aria-hidden className="size-4 shrink-0" />
+                <Icon aria-hidden className="size-5 shrink-0" />
                 {title}
+                {/* From the home page, this one leaves for another page. */}
+                {!current && !href.startsWith("#") && (
+                  <ArrowRight aria-hidden className="ml-auto size-4 shrink-0" />
+                )}
               </DropdownMenuLinkItem>
             );
           })}
-        </DropdownMenuContent>
+        </DropdownMenuPanel>
       </DropdownMenu>
     </>
   );
