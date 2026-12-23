@@ -80,7 +80,7 @@ export const vi: Dictionary = {
   },
   languageNames: {
     vietnamese: "Tiếng Việt (bản ngữ)",
-    english: "Tiếng Anh (cơ bản)",
-    japanese: "Tiếng Nhật (cơ bản)",
+    english: "Tiếng Anh (B1)",
+    japanese: "Tiếng Nhật (JLPT N3)",
   },
 };

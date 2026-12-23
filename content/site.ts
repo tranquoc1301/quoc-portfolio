@@ -76,7 +76,7 @@ export const projects: {
         "サイトマップ、SNS共有用の画像、構造化データなど、基本的なSEO対策を行っています。",
       ],
     },
-    tags: ["Next.js 16", "TypeScript", "Tailwind CSS v4", "next-intl", "Nodemailer"],
+    tags: ["Next.js 16", "TypeScript", "Tailwind CSS v4", "Nodemailer"],
   },
 ];
 
@@ -140,8 +140,7 @@ export const experience: {
     company: "A1 Consulting",
     logo: "/icons/a1-consulting.svg",
     role: "Technical Consultant (Fresher)",
-    // Can be a date range such as "MM/YY–MM/YY".
-    period: { en: "1 year", vi: "1 năm", ja: "1年" },
+    period: { en: "03/26–12/26", vi: "03/26–12/26", ja: "03/26–12/26" },
     intro: {
       en: "Designed solutions and developed custom features on Odoo 19, from requirement analysis to implementation.",
       vi: "Thiết kế giải pháp và phát triển tính năng tùy chỉnh trên Odoo 19, từ phân tích yêu cầu đến triển khai.",
