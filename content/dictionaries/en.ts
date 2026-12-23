@@ -78,8 +78,8 @@ export const en = {
   },
   languageNames: {
     vietnamese: "Vietnamese (native)",
-    english: "English (basic)",
-    japanese: "Japanese (basic)",
+    english: "English (B1)",
+    japanese: "Japanese (JLPT N3)",
   },
 };
 

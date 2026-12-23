@@ -80,7 +80,7 @@ export const ja: Dictionary = {
   },
   languageNames: {
     vietnamese: "ベトナム語（母語）",
-    english: "英語（初級）",
-    japanese: "日本語（初級）",
+    english: "英語（B1）",
+    japanese: "日本語（JLPT N3）",
   },
 };
