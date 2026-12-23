@@ -1,8 +1,14 @@
 "use client";
 
 import { LoaderCircle, Send } from "lucide-react";
-import { useActionState, useId, useState } from "react";
-import { sendMessage, type ContactState } from "@/app/actions";
+import {
+  createContext,
+  use,
+  useActionState,
+  useId,
+  useState,
+} from "react";
+import { sendMessage, type ContactState, type ContactValues } from "@/app/actions";
 
 const initialState: ContactState = {
   status: "idle",
@@ -11,6 +17,37 @@ const initialState: ContactState = {
 
 const input =
   "mt-2 w-full rounded-lg border border-line bg-bg px-3 py-2.5 text-base placeholder:text-muted sm:text-sm";
+
+function useSharedForm() {
+  const [state, action, pending] = useActionState(sendMessage, initialState);
+  const [values, setValues] = useState(initialState.values);
+  const [seen, setSeen] = useState(state);
+  // Each reply carries what the fields should hold next: empty once sent.
+  if (seen !== state) {
+    setSeen(state);
+    setValues(state.values);
+  }
+  const bind = (key: keyof ContactValues) => ({
+    name: key,
+    value: values[key],
+    onChange: (
+      event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
+    ) => setValues({ ...values, [key]: event.target.value }),
+  });
+
+  return { state, action, pending, values, bind };
+}
+
+const SharedForm = createContext<ReturnType<typeof useSharedForm> | null>(null);
+
+/** One draft and one result for every contact form inside it. */
+export function ContactFormProvider({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  return <SharedForm value={useSharedForm()}>{children}</SharedForm>;
+}
 
 export function ContactForm({
   labels,
@@ -29,43 +66,32 @@ export function ContactForm({
     failed: string;
   };
 }) {
-  const [state, action, pending] = useActionState(sendMessage, initialState);
-  const [length, setLength] = useState(0);
+  const { state, action, pending, values, bind } = use(SharedForm)!;
   // The form is on the page twice: inline, and in the dialog on phones.
   const messageId = useId();
 
   return (
-    <form
-      action={action}
-      // React resets the form after the action, back to the returned values.
-      onReset={(event) => {
-        const area = event.currentTarget.elements.namedItem("message");
-        setLength((area as HTMLTextAreaElement).defaultValue.length);
-      }}
-      className="mt-5 space-y-4"
-    >
+    <form action={action} className="mt-5 space-y-4">
       <label className="block text-sm font-medium">
         {labels.name}
         <input
-          name="name"
+          {...bind("name")}
           required
           maxLength={100}
           autoComplete="name"
           placeholder={labels.namePlaceholder}
-          defaultValue={state.values.name}
           className={input}
         />
       </label>
       <label className="block text-sm font-medium">
         {labels.email}
         <input
-          name="email"
+          {...bind("email")}
           type="email"
           required
           maxLength={254}
           autoComplete="email"
           placeholder="email@example.com"
-          defaultValue={state.values.email}
           className={input}
         />
       </label>
@@ -75,18 +101,16 @@ export function ContactForm({
             {labels.message}
           </label>
           <span aria-hidden className="text-muted">
-            {length} / 2000
+            {values.message.length} / 2000
           </span>
         </div>
         <textarea
           id={messageId}
-          name="message"
+          {...bind("message")}
           required
           maxLength={2000}
           rows={6}
           placeholder={labels.messagePlaceholder}
-          defaultValue={state.values.message}
-          onChange={(event) => setLength(event.target.value.length)}
           className={`${input} resize-y`}
         />
       </div>
