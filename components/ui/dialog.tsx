@@ -10,11 +10,16 @@ const DialogTrigger = DialogPrimitive.Trigger;
 function DialogContent({
   className,
   closeLabel,
+  keepMounted,
   children,
   ...props
-}: DialogPrimitive.Popup.Props & { closeLabel: string }) {
+}: DialogPrimitive.Popup.Props & {
+  closeLabel: string;
+  /** Keeps what was typed inside while the dialog is closed. */
+  keepMounted?: boolean;
+}) {
   return (
-    <DialogPrimitive.Portal>
+    <DialogPrimitive.Portal keepMounted={keepMounted}>
       <DialogPrimitive.Backdrop
         data-slot="dialog-overlay"
         className="fixed inset-0 z-40 bg-overlay/60 transition-opacity data-ending-style:opacity-0 data-starting-style:opacity-0"

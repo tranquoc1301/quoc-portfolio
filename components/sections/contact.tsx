@@ -2,22 +2,28 @@ import { ArrowUpRight, Mail } from "lucide-react";
 import { ContactForm } from "@/components/contact-form";
 import { CopyButton } from "@/components/copy-button";
 import { Section } from "@/components/sections/section";
-import { card, external } from "@/components/ui/styles";
+import {
+  Dialog,
+  DialogContent,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
+import { button, card, external } from "@/components/ui/styles";
 import { dictionaries } from "@/content/dictionaries";
 import type { Locale } from "@/content/i18n";
 import { profile } from "@/content/site";
 
-const channel = "flex min-w-0 flex-1 items-center gap-4 rounded-2xl p-4";
+const channel = "flex min-w-0 flex-1 items-center gap-4 rounded-2xl p-3 sm:p-4";
 
 export function Contact({ locale }: { locale: Locale }) {
   const t = dictionaries[locale];
 
   return (
     <Section id="contact" title={t.nav.contact} text={t.contactText}>
-      <div className="grid grid-cols-1 items-start gap-6 md:grid-cols-2">
+      <div className="grid grid-cols-1 items-start gap-3 sm:gap-6 md:grid-cols-2">
         <div>
-          <h3 className="text-lg font-semibold">{t.channels}</h3>
-          <ul className="mt-5 space-y-4">
+          <h3 className="text-lg font-semibold max-sm:sr-only">{t.channels}</h3>
+          <ul className="space-y-2 sm:mt-5 sm:space-y-4">
             <li className={`${card} flex items-center gap-2 pr-3 hover:border-accent`}>
               <a href={`mailto:${profile.email}`} className={channel}>
                 <ChannelText icon={<Mail aria-hidden className="size-6" />} title="Email" text={profile.email} />
@@ -43,10 +49,24 @@ export function Contact({ locale }: { locale: Locale }) {
             </li>
           </ul>
         </div>
-        <div className={`${card} p-5 sm:p-8`}>
+        <div className={`${card} hidden p-8 sm:block`}>
           <h3 className="text-lg font-semibold">{t.leaveMessage}</h3>
           <ContactForm labels={t.contactForm} />
         </div>
+        {/* Phones: the form opens on demand, so the section stays short. */}
+        <Dialog>
+          <DialogTrigger
+            className={`${button} w-full cursor-pointer bg-accent text-on-accent hover:opacity-90 sm:hidden`}
+          >
+            {t.leaveMessage}
+          </DialogTrigger>
+          <DialogContent closeLabel={t.close} keepMounted>
+            <div className="p-5 sm:p-8">
+              <DialogTitle className="pr-10">{t.leaveMessage}</DialogTitle>
+              <ContactForm labels={t.contactForm} />
+            </div>
+          </DialogContent>
+        </Dialog>
       </div>
     </Section>
   );

@@ -1,6 +1,7 @@
 "use client";
 
-import { useActionState, useState } from "react";
+import { LoaderCircle, Send } from "lucide-react";
+import { useActionState, useId, useState } from "react";
 import { sendMessage, type ContactState } from "@/app/actions";
 
 const initialState: ContactState = {
@@ -30,6 +31,8 @@ export function ContactForm({
 }) {
   const [state, action, pending] = useActionState(sendMessage, initialState);
   const [length, setLength] = useState(0);
+  // The form is on the page twice: inline, and in the dialog on phones.
+  const messageId = useId();
 
   return (
     <form
@@ -68,7 +71,7 @@ export function ContactForm({
       </label>
       <div>
         <div className="flex justify-between text-sm">
-          <label htmlFor="message" className="font-medium">
+          <label htmlFor={messageId} className="font-medium">
             {labels.message}
           </label>
           <span aria-hidden className="text-muted">
@@ -76,7 +79,7 @@ export function ContactForm({
           </span>
         </div>
         <textarea
-          id="message"
+          id={messageId}
           name="message"
           required
           maxLength={2000}
@@ -93,8 +96,13 @@ export function ContactForm({
       <button
         type="submit"
         disabled={pending}
-        className="h-11 w-full cursor-pointer rounded-full bg-accent text-sm font-medium text-on-accent hover:opacity-90 disabled:cursor-wait disabled:opacity-60"
+        className="flex h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-accent text-sm font-medium text-on-accent hover:opacity-90 disabled:cursor-wait disabled:opacity-60"
       >
+        {pending ? (
+          <LoaderCircle aria-hidden className="size-4 motion-safe:animate-spin" />
+        ) : (
+          <Send aria-hidden className="size-4" />
+        )}
         {pending ? labels.sending : labels.send}
       </button>
       <p role="status" className="text-sm empty:hidden">
