@@ -2,7 +2,7 @@ import type { Dictionary } from "./en";
 
 export const vi: Dictionary = {
   name: "Trần Quốc",
-  tabTitle: "Quốc Portfolio",
+  siteTitle: "Quốc Portfolio",
   role: "Fullstack Developer",
   metaDescription: "Tốt nghiệp ngành Công nghệ thông tin - Ngoại ngữ Nhật tại Đại học Bách khoa Đà Nẵng (DUT), đang tìm kiếm cơ hội mới. Dự án, kỹ năng và liên hệ.",
   bio: "Quoc Portfolio là nơi tôi chia sẻ hành trình và những sản phẩm mình đã làm. Tôi vừa tốt nghiệp ngành Công nghệ thông tin - Ngoại ngữ Nhật tại Đại học Bách khoa Đà Nẵng và đang tìm kiếm cơ hội mới.",
@@ -32,13 +32,21 @@ export const vi: Dictionary = {
   filterLabel: "Lọc kỹ năng theo nhóm",
   copy: "Sao chép email",
   copied: "Đã sao chép",
-  interests: [
-    ["Phát triển web", "Xây dựng website hiện đại, responsive với trải nghiệm mượt mà."],
-    ["Phần cứng", "Tìm hiểu phần cứng máy tính và cách công nghệ thúc đẩy đổi mới."],
-    ["Âm nhạc", "Lấy cảm hứng từ Pop, Ballad và Rap."],
-  ],
+  interests: {
+    web: {
+      title: "Phát triển web",
+      text: "Xây dựng website hiện đại, responsive với trải nghiệm mượt mà.",
+    },
+    hardware: {
+      title: "Phần cứng",
+      text: "Tìm hiểu phần cứng máy tính và cách công nghệ thúc đẩy đổi mới.",
+    },
+    music: {
+      title: "Âm nhạc",
+      text: "Lấy cảm hứng từ Pop, Ballad và Rap.",
+    },
+  },
   details: "Chi tiết",
-  demo: "Xem demo",
   close: "Đóng",
   moreOnGithub: "Xem thêm trên GitHub",
   about:

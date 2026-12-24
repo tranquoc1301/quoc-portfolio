@@ -9,7 +9,6 @@ import {
   User,
   Wrench,
   X,
-  type LucideIcon,
 } from "lucide-react";
 import { m } from "motion/react";
 import Link from "next/link";
@@ -22,13 +21,15 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 
-const icons: Record<string, LucideIcon> = {
+const icons = {
+  about: User,
   projects: Folder,
   experience: Briefcase,
-  about: User,
   skills: Wrench,
   contact: Mail,
 };
+
+export type NavId = keyof typeof icons;
 
 /** Header links that mark the section currently being read. A panel under the header on phones. */
 export function SectionNav({
@@ -37,11 +38,11 @@ export function SectionNav({
   current,
 }: {
   label: string;
-  items: { id: string; title: string; href: string }[];
+  items: { id: NavId; title: string; href: string }[];
   /** Set on a standalone page, where scrolling does not change the mark. */
-  current?: string;
+  current?: NavId;
 }) {
-  const [active, setActive] = useState<string>();
+  const [active, setActive] = useState<NavId>();
   // Unique per header: Next.js keeps the previous page mounted but hidden.
   const pillId = useId();
   const trigger = useRef<HTMLButtonElement>(null);
@@ -75,7 +76,7 @@ export function SectionNav({
   const anchor = (href: string) => (href.startsWith("#") ? "a" : Link);
   // From the home page, a link that goes to another page instead of scrolling.
   const leaves = (href: string) => !current && !href.startsWith("#");
-  const mark = (id: string) => (marked === id ? "true" : undefined);
+  const mark = (id: NavId) => (marked === id ? "true" : undefined);
 
   return (
     <>

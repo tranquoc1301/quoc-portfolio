@@ -42,7 +42,7 @@ export function SkillsFilter({
                   key={item.name}
                   className="flex items-center gap-1.5 rounded-full border border-line bg-surface py-1 pr-2.5 pl-1 text-[0.8125rem]"
                 >
-                  <SkillIcon icon={item.icon} className="size-6 rounded-full" />
+                  <SkillIcon icon={item.icon} small />
                   {item.name}
                 </li>
               ))}
@@ -84,7 +84,7 @@ export function SkillsFilter({
                 exit={{ opacity: 0 }}
                 className="flex items-center gap-3 rounded-xl border border-line bg-surface p-3 text-sm font-medium"
               >
-                <SkillIcon icon={icon} className="size-10 rounded-lg" />
+                <SkillIcon icon={icon} />
                 {name}
               </m.li>
             ))}
@@ -96,20 +96,20 @@ export function SkillsFilter({
 }
 
 // White tile keeps dark logos visible in dark mode.
-function SkillIcon({ icon, className }: { icon: string; className: string }) {
-  const small = className.startsWith("size-6");
-  const size = wordmarks.has(icon)
-    ? small ? "size-5" : "size-9"
-    : small ? "size-3.5" : "size-6";
+function SkillIcon({ icon, small }: { icon: string; small?: boolean }) {
+  const wordmark = wordmarks.has(icon);
+  const [tile, logo] = small
+    ? ["size-6 rounded-full", wordmark ? "size-5" : "size-3.5"]
+    : ["size-10 rounded-lg", wordmark ? "size-9" : "size-6"];
 
   return (
-    <span className={`grid shrink-0 place-items-center bg-tile ${className}`}>
+    <span className={`grid shrink-0 place-items-center bg-tile ${tile}`}>
       <Image
         src={`/icons/${icon}`}
         alt=""
         width={36}
         height={36}
-        className={`object-contain ${size}`}
+        className={`object-contain ${logo}`}
       />
     </span>
   );

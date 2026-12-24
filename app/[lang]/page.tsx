@@ -1,5 +1,4 @@
-import { notFound } from "next/navigation";
-import { lang } from "next/root-params";
+import type { Metadata } from "next";
 import { JsonLd } from "@/components/json-ld";
 import { About } from "@/components/sections/about";
 import { Contact } from "@/components/sections/contact";
@@ -9,13 +8,27 @@ import { SiteFooter } from "@/components/sections/site-footer";
 import { Skills } from "@/components/sections/skills";
 import { SiteHeader } from "@/components/site-header";
 import { dictionaries } from "@/content/dictionaries";
-import { isLocale } from "@/content/i18n";
-import { siteUrl } from "@/content/seo";
+import { pageMetadata, siteUrl } from "@/content/seo";
 import { profile } from "@/content/site";
+import { getLocale } from "@/lib/locale";
+
+export async function generateMetadata(): Promise<Metadata> {
+  const locale = await getLocale();
+  const t = dictionaries[locale];
+
+  return {
+    ...pageMetadata({
+      locale,
+      title: `${t.name} — ${t.role}`,
+      description: t.metaDescription,
+    }),
+    // Short in the browser tab; social previews keep the name and role.
+    title: t.siteTitle,
+  };
+}
 
 export default async function Page() {
-  const locale = await lang();
-  if (!isLocale(locale)) notFound();
+  const locale = await getLocale();
   const t = dictionaries[locale];
 
   return (

@@ -2,7 +2,7 @@ import type { Dictionary } from "./en";
 
 export const ja: Dictionary = {
   name: "Tran Quoc",
-  tabTitle: "Quoc Portfolio",
+  siteTitle: "Quoc Portfolio",
   role: "フルスタックエンジニア",
   metaDescription: "ダナン工科大学（DUT）の情報技術・日本語コースを卒業し、新しい機会を探しています。プロジェクト、スキル、連絡先を掲載しています。",
   bio: "Quoc Portfolio は、これまでの歩みと取り組んできたことを紹介するサイトです。ダナン工科大学の情報技術・日本語コースを卒業し、現在は新しい機会を探しています。",
@@ -32,13 +32,21 @@ export const ja: Dictionary = {
   filterLabel: "カテゴリーでスキルを絞り込む",
   copy: "メールアドレスをコピー",
   copied: "コピーしました",
-  interests: [
-    ["Web開発", "使いやすく、モダンでレスポンシブなWebサイトを作ります。"],
-    ["ハードウェア", "コンピュータのハードウェアと、技術がもたらす革新に関心があります。"],
-    ["音楽", "ポップ、バラード、ラップからインスピレーションを得ています。"],
-  ],
+  interests: {
+    web: {
+      title: "Web開発",
+      text: "使いやすく、モダンでレスポンシブなWebサイトを作ります。",
+    },
+    hardware: {
+      title: "ハードウェア",
+      text: "コンピュータのハードウェアと、技術がもたらす革新に関心があります。",
+    },
+    music: {
+      title: "音楽",
+      text: "ポップ、バラード、ラップからインスピレーションを得ています。",
+    },
+  },
   details: "詳細",
-  demo: "デモを見る",
   close: "閉じる",
   moreOnGithub: "GitHubでもっと見る",
   about:
