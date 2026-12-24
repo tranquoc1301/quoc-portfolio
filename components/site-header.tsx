@@ -40,13 +40,14 @@ export function SiteHeader({
         {t.skip}
       </a>
 
-      <header className="sticky top-0 z-20 border-b border-line bg-bg/90 backdrop-blur has-[[data-slot=section-nav-trigger][data-popup-open]]:bg-bg">
-        <div className="mx-auto flex w-full max-w-5xl items-center gap-x-1 px-5 py-2 sm:px-8 md:gap-x-4 md:py-2.5">
-          <Link href={`/${locale}`} className="text-lg font-semibold tracking-tight">
+      {/* The gutters match `container`, so from `sm` the bar lines up with the content. */}
+      <header className="sticky top-2 z-20 mx-3 mt-2 rounded-full border border-line bg-surface/85 shadow-sm backdrop-blur has-[[data-slot=section-nav-trigger][data-popup-open]]:bg-surface sm:mx-8 md:top-3 md:mt-3 min-[64rem]:mx-auto min-[64rem]:max-w-[60rem]">
+        <div className="flex items-center gap-x-1 py-1 pr-1.5 pl-5 md:gap-x-2 md:py-2 md:pr-2.5 lg:gap-x-4">
+          <Link href={`/${locale}`} className="text-lg font-semibold tracking-tight whitespace-nowrap">
             {firstName === "Trần" ? "Quốc" : "Quoc"}{" "}
             <span className="text-accent">Portfolio</span>
           </Link>
-          <div className="order-last -mr-2 md:order-none md:mr-0 md:ml-auto">
+          <div className="order-last md:order-none md:ml-auto">
             <SectionNav
               label={t.nav.label}
               items={items}
