@@ -1,7 +1,9 @@
 "use client";
 
+import { AnimatePresence, m } from "motion/react";
 import Image from "next/image";
 import { useState } from "react";
+import { MotionProvider, motionReady } from "@/components/motion-provider";
 
 // Logos that are written words: they need more of the tile to stay legible.
 const wordmarks = new Set(["odoo.svg", "node.svg", "mysql.svg"]);
@@ -22,6 +24,7 @@ export function SkillsFilter({
   groups: Group[];
 }) {
   const [active, setActive] = useState("all");
+  const [fadeIn, setFadeIn] = useState(false);
   const shown = groups
     .filter((g) => active === "all" || g.id === active)
     .flatMap((g) => g.items);
@@ -58,24 +61,36 @@ export function SkillsFilter({
             key={g.id}
             type="button"
             aria-pressed={active === g.id}
-            onClick={() => setActive(g.id)}
+            onClick={() => {
+              setActive(g.id);
+              setFadeIn(motionReady());
+            }}
             className="cursor-pointer rounded-full border border-line bg-surface px-4 py-1.5 text-sm font-medium hover:border-accent aria-pressed:border-accent aria-pressed:bg-accent aria-pressed:text-on-accent"
           >
             {g.title}
           </button>
         ))}
       </div>
-      <ul className="hidden grid-cols-3 gap-3 sm:grid lg:grid-cols-4">
-        {shown.map(({ name, icon }) => (
-          <li
-            key={name}
-            className="flex items-center gap-3 rounded-xl border border-line bg-surface p-3 text-sm font-medium"
-          >
-            <SkillIcon icon={icon} className="size-10 rounded-lg" />
-            {name}
-          </li>
-        ))}
-      </ul>
+      <MotionProvider>
+        {/* Relative: tiles on their way out are positioned against the list. */}
+        <ul className="relative hidden grid-cols-3 gap-3 sm:grid lg:grid-cols-4">
+          <AnimatePresence initial={false} mode="popLayout">
+            {shown.map(({ name, icon }) => (
+              <m.li
+                key={name}
+                layout="position"
+                initial={fadeIn && { opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                className="flex items-center gap-3 rounded-xl border border-line bg-surface p-3 text-sm font-medium"
+              >
+                <SkillIcon icon={icon} className="size-10 rounded-lg" />
+                {name}
+              </m.li>
+            ))}
+          </AnimatePresence>
+        </ul>
+      </MotionProvider>
     </>
   );
 }

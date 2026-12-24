@@ -19,6 +19,7 @@ Built with Next.js 16 (App Router), React 19, Tailwind CSS 4 and TypeScript, and
 - React 19, TypeScript
 - Tailwind CSS 4 (through `@tailwindcss/turbopack`)
 - [shadcn/ui](https://ui.shadcn.com) on [Base UI](https://base-ui.com), [cn](https://github.com/shadcn-ui/cn) for class merging, and [lucide-react](https://lucide.dev)
+- [Motion](https://motion.dev) for layout and exit animations
 - nodemailer
 
 ## Getting started
