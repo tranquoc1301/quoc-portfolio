@@ -1,17 +1,24 @@
 "use client";
 
-import Link from "next/link";
-import { Fragment, useEffect, useState } from "react";
-import { StatusMessage } from "@/components/status-message";
-import { button } from "@/components/ui/styles";
-import { dictionaries } from "@/content/dictionaries";
-import { isLocale, locales } from "@/content/i18n";
+import { Fragment, useSyncExternalStore } from "react";
+import { container, outline, primary } from "@/components/ui/styles";
+import { isLocale, locales, type Locale } from "@/content/i18n";
+import { statusText } from "@/content/status";
 
-// Body of the pages that replace the root layout (global-not-found and
-// global-error). They receive no params, but the proxy guarantees every URL
-// starts with a locale, so the first path segment tells which language to show.
-// The prerendered markup lists every language, so hydration must too; the
-// language is narrowed in an effect once the component has mounted.
+// The URL does not change while one of these pages is shown.
+const subscribe = () => () => {};
+
+// The proxy adds a locale to every path, except to a missing file like /a/b.txt.
+function urlLocale() {
+  const first = location.pathname.split("/")[1];
+  return isLocale(first) ? first : undefined;
+}
+
+/**
+ * Body of the 404 and error pages, in the language of the URL. The 404 is
+ * prerendered once for all URLs, so its HTML lists every language: hydration
+ * has to match that, and React narrows it down right after.
+ */
 export function StatusView({
   kind,
   retry,
@@ -19,44 +26,42 @@ export function StatusView({
   kind: "notFound" | "error";
   retry?: () => void;
 }) {
-  const [first, setFirst] = useState<string>();
-  useEffect(() => {
-    const id = requestAnimationFrame(() =>
-      setFirst(window.location.pathname.split("/")[1]),
-    );
-    return () => cancelAnimationFrame(id);
-  }, []);
-  const locale = first !== undefined && isLocale(first) ? first : undefined;
+  const locale = useSyncExternalStore<Locale | undefined>(
+    subscribe,
+    urlLocale,
+    () => undefined,
+  );
   const shown = locale ? [locale] : locales;
-  const action = "mt-6 cursor-pointer " + button + " bg-accent text-on-accent hover:opacity-90";
-  const label = shown.map((l, i) => (
-    <Fragment key={l}>
-      {i > 0 && " / "}
-      <span lang={l}>
-        {kind === "notFound" ? dictionaries[l].notFound.home : dictionaries[l].error.retry}
-      </span>
-    </Fragment>
-  ));
+  const label = (key: "retry" | "home") =>
+    shown.map((l, i) => (
+      <Fragment key={l}>
+        {i > 0 && " / "}
+        <span lang={l}>{statusText[l][key]}</span>
+      </Fragment>
+    ));
 
   return (
-    <main className="mx-auto flex min-h-screen w-full max-w-5xl flex-col items-center justify-center px-5 text-center sm:px-8">
+    <main
+      className={`${container} flex min-h-screen flex-col items-center justify-center text-center`}
+    >
       {shown.map((l) => (
-        <StatusMessage
-          key={l}
-          lang={l}
-          title={dictionaries[l][kind].title}
-          text={dictionaries[l][kind].text}
-        />
+        <div key={l} lang={l} className="py-3">
+          <h1 className="text-2xl font-semibold tracking-tight">
+            {statusText[l][kind].title}
+          </h1>
+          <p className="mt-2 text-muted">{statusText[l][kind].text}</p>
+        </div>
       ))}
-      {kind === "notFound" ? (
-        <Link href={locale ? `/${locale}` : "/"} className={action}>
-          {label}
-        </Link>
-      ) : (
-        <button type="button" onClick={() => retry?.()} className={action}>
-          {label}
-        </button>
-      )}
+      <div className="mt-6 flex flex-wrap justify-center gap-3">
+        {retry && (
+          <button type="button" onClick={() => retry()} className={primary}>
+            {label("retry")}
+          </button>
+        )}
+        <a href={`/${locale ?? ""}`} className={retry ? outline : primary}>
+          {label("home")}
+        </a>
+      </div>
     </main>
   );
 }

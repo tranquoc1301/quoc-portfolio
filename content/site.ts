@@ -1,3 +1,6 @@
+import type { StaticImageData } from "next/image";
+import codelabProblems from "@/public/projects/codelab-problems.png";
+import portfolioHome from "@/public/projects/quoc-portfolio-home.png";
 import type { Locale, Text } from "./i18n";
 
 export const profile = {
@@ -11,11 +14,9 @@ export const projects: {
   description: Text;
   link: string;
   tags: string[];
-  image?: string;
-  // Cover icons (public/icons) for projects without a screenshot.
-  icons?: string[];
+  // Imported, so Next.js knows the size and reserves the right space.
+  image: StaticImageData;
   highlights: Record<Locale, string[]>;
-  demo?: string;
 }[] = [
   {
     title: { en: "CodeLab", vi: "CodeLab", ja: "CodeLab" },
@@ -25,8 +26,7 @@ export const projects: {
       ja: "不正解だった提出コードに対してAIがヒントを出し、次に解くべき問題を提案するプログラミング学習プラットフォームです。",
     },
     link: "https://github.com/tranquoc1301/CodeLab",
-    image: "/projects/codelab-problems.png",
-    icons: ["react.svg", "typescript.svg", "postgresql.svg"],
+    image: codelabProblems,
     highlights: {
       en: [
         "Write code in the Monaco Editor and get it judged by Judge0, test case by test case.",
@@ -57,8 +57,7 @@ export const projects: {
       ja: "Next.js 16 App Routerで作成した多言語対応のポートフォリオサイトです。お問い合わせフォームからGmail SMTPで実際にメールを送信できます。",
     },
     link: "https://github.com/tranquoc1301/quoc-portfolio",
-    image: "/projects/quoc-portfolio-home.png",
-    icons: ["nextjs.svg", "typescript.svg", "tailwind.svg"],
+    image: portfolioHome,
     highlights: {
       en: [
         "English, Vietnamese and Japanese interface, with light and dark mode.",

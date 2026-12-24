@@ -8,7 +8,7 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
-import { button, card, external } from "@/components/ui/styles";
+import { card, external, primary } from "@/components/ui/styles";
 import { dictionaries } from "@/content/dictionaries";
 import type { Locale } from "@/content/i18n";
 import { profile } from "@/content/site";
@@ -56,12 +56,10 @@ export function Contact({ locale }: { locale: Locale }) {
           </div>
           {/* Phones: the form opens on demand, so the section stays short. */}
           <Dialog>
-            <DialogTrigger
-              className={`${button} w-full cursor-pointer bg-accent text-on-accent hover:opacity-90 sm:hidden`}
-            >
+            <DialogTrigger className={`${primary} w-full sm:hidden`}>
               {t.leaveMessage}
             </DialogTrigger>
-            <DialogContent closeLabel={t.close} keepMounted>
+            <DialogContent closeLabel={t.close}>
               <div className="p-5 sm:p-8">
                 <DialogTitle className="pr-10">{t.leaveMessage}</DialogTitle>
                 <ContactForm labels={t.contactForm} />

@@ -2,7 +2,7 @@ import type { Dictionary } from "./en";
 
 export const ja: Dictionary = {
   name: "Tran Quoc",
-  tabTitle: "Quoc Portfolio",
+  siteTitle: "Quoc Portfolio",
   role: "フルスタックエンジニア",
   metaDescription: "ダナン工科大学（DUT）の情報技術・日本語コースを卒業し、新しい機会を探しています。プロジェクト、スキル、連絡先を掲載しています。",
   bio: "Quoc Portfolio は、これまでの歩みと取り組んできたことを紹介するサイトです。ダナン工科大学の情報技術・日本語コースを卒業し、現在は新しい機会を探しています。",
@@ -32,13 +32,21 @@ export const ja: Dictionary = {
   filterLabel: "カテゴリーでスキルを絞り込む",
   copy: "メールアドレスをコピー",
   copied: "コピーしました",
-  interests: [
-    ["Web開発", "使いやすく、モダンでレスポンシブなWebサイトを作ります。"],
-    ["ハードウェア", "コンピュータのハードウェアと、技術がもたらす革新に関心があります。"],
-    ["音楽", "ポップ、バラード、ラップからインスピレーションを得ています。"],
-  ],
+  interests: {
+    web: {
+      title: "Web開発",
+      text: "使いやすく、モダンでレスポンシブなWebサイトを作ります。",
+    },
+    hardware: {
+      title: "ハードウェア",
+      text: "コンピュータのハードウェアと、技術がもたらす革新に関心があります。",
+    },
+    music: {
+      title: "音楽",
+      text: "ポップ、バラード、ラップからインスピレーションを得ています。",
+    },
+  },
   details: "詳細",
-  demo: "デモを見る",
   close: "閉じる",
   moreOnGithub: "GitHubでもっと見る",
   about:
@@ -58,16 +66,6 @@ export const ja: Dictionary = {
     invalid: "お名前、メールアドレス、メッセージをご確認ください。",
     limited: "送信回数が多すぎます。数分後にもう一度お試しください。",
     failed: "送信できませんでした。お手数ですが、メールで直接ご連絡ください。",
-  },
-  notFound: {
-    title: "ページが見つかりません",
-    text: "お探しのページは存在しません。",
-    home: "ホームに戻る",
-  },
-  error: {
-    title: "問題が発生しました",
-    text: "予期しないエラーが発生しました。もう一度お試しください。",
-    retry: "再試行",
   },
   skillGroups: {
     erp: "ERP",

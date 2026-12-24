@@ -43,7 +43,6 @@ export function LanguageMenu({
             lang={locale}
             aria-current={locale === current ? "true" : undefined}
             closeOnClick
-           
           >
             <Image src={`/icons/${languages[locale].icon}`} alt="" width={16} height={16} className="size-4 object-contain" />
             {languages[locale].name}

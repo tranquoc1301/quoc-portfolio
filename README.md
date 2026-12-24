@@ -65,8 +65,8 @@ app/sitemap.ts       Sitemap (robots.ts sits beside it)
 components/          Shared components
 components/sections/ Home page sections (server components)
 components/ui/       shadcn/ui components and shared Tailwind classes
-content/             Content: site.ts, seo.ts, i18n.ts, dictionaries/{en,vi,ja}.ts
-lib/utils.ts         `cn` re-export used by the shadcn/ui alias
+content/             Content: site.ts, seo.ts, i18n.ts, status.ts, dictionaries/{en,vi,ja}.ts
+lib/                 Locale helper, contact form limits, `cn` re-export for shadcn/ui
 public/projects/     Project screenshots
 public/icons/        Technology icons
 proxy.ts             Locale redirect
@@ -74,10 +74,10 @@ proxy.ts             Locale redirect
 
 ## Editing content
 
-- Every displayed string must exist in all three languages (en, vi, ja). Content data lives in `content/site.ts`; UI strings live in `content/dictionaries/`.
+- Every displayed string must exist in all three languages (en, vi, ja). Content data lives in `content/site.ts`; UI strings live in `content/dictionaries/`, except those of the 404 and error pages, which are in `content/status.ts`.
 - A new key in `Dictionary` (defined in `en.ts`) must also be added to `vi.ts` and `ja.ts`.
-- Put project images in `public/projects/` and reference them through the `image` field in `content/site.ts`.
-- To add a locale: edit `content/i18n.ts` and `content/dictionaries/index.ts`, create `content/dictionaries/<locale>.ts`, add its name and icon in `components/language-menu.tsx`, add its Open Graph locale to `ogLocales` in `content/seo.ts`, and translate every `Text` value in `content/site.ts`. `proxy.ts` picks the new locale up automatically.
+- Put project images in `public/projects/` and import them in `content/site.ts` for the `image` field.
+- To add a locale: edit `content/i18n.ts` and `content/dictionaries/index.ts`, create `content/dictionaries/<locale>.ts`, add its name and icon in `components/language-menu.tsx`, add its Open Graph locale to `ogLocales` in `content/seo.ts`, translate `content/status.ts` and every `Text` value in `content/site.ts`, and add it to the `matcher` in `proxy.ts`.
 
 ## Deployment
 

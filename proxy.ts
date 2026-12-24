@@ -1,5 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { defaultLocale, isLocale, locales } from "@/content/i18n";
+import { defaultLocale, isLocale } from "@/content/i18n";
 
 // The supported locale with the highest weight; ties keep the header order.
 function preferredLocale(header: string | null) {
@@ -9,18 +9,19 @@ function preferredLocale(header: string | null) {
     // "ja-JP" counts as "ja".
     return { language: tag.split("-")[0], q: q ? Number(q.slice(2)) : 1 };
   });
-  const best = ranges
-    .filter((r) => r.q > 0 && isLocale(r.language))
-    .sort((a, b) => b.q - a.q)[0];
-  return best && isLocale(best.language) ? best.language : defaultLocale;
+  return (
+    ranges
+      .filter((r) => r.q > 0)
+      .sort((a, b) => b.q - a.q)
+      .map((r) => r.language)
+      .find(isLocale) ?? defaultLocale
+  );
 }
 
 export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
-  const hasLocale = locales.some(
-    (l) => pathname === `/${l}` || pathname.startsWith(`/${l}/`),
-  );
-  if (hasLocale) return;
+  // Only true for a locale that is missing from the matcher below.
+  if (isLocale(pathname.split("/")[1])) return;
 
   const preferred = preferredLocale(request.headers.get("accept-language"));
   const url = request.nextUrl.clone();
@@ -29,6 +30,8 @@ export function proxy(request: NextRequest) {
 }
 
 export const config = {
-  // Skip Next internals and files with an extension.
-  matcher: ["/((?!_next|.*\\..*).*)"],
+  // Skip Next internals, files with an extension, and URLs that already have a
+  // locale: those pages are static, and running the proxy first only delays them.
+  // Next.js needs a literal here, so list the locales by hand.
+  matcher: ["/((?!_next|(?:en|vi|ja)(?:/|$)|.*\\..*).*)"],
 };

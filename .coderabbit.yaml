@@ -25,6 +25,6 @@ reviews:
         Follow the Next.js version installed in this repo (Cache Components
         enabled), not older App Router conventions. Colors must come from the
         theme tokens in `app/globals.css` (`bg`, `surface`, `fg`, `muted`,
-        `line`, `accent`, `on-accent`, `overlay`, `tile`); flag hardcoded color
-        values. `overlay` is the modal backdrop color and `tile` the white
-        behind logos, both the same in both themes.
+        `line`, `accent`, `on-accent`, `linkedin`, `overlay`, `tile`); flag
+        hardcoded color values. `overlay` is the modal backdrop color and
+        `tile` the white behind logos, both the same in both themes.

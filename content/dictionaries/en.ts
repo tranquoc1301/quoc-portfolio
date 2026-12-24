@@ -1,6 +1,6 @@
 export const en = {
   name: "Tran Quoc",
-  tabTitle: "Quoc Portfolio",
+  siteTitle: "Quoc Portfolio",
   role: "Fullstack Developer",
   metaDescription: "Danang University of Science and Technology (DUT) Information Technology - Japanese Language graduate seeking new opportunities. Projects, skills and contact.",
   bio: "Quoc Portfolio is where I share my journey and the things I've built. I recently graduated in Information Technology - Japanese Language from Danang University of Science and Technology, and I'm looking for new opportunities.",
@@ -30,13 +30,21 @@ export const en = {
   filterLabel: "Filter skills by category",
   copy: "Copy email",
   copied: "Copied",
-  interests: [
-    ["Web development", "Creating modern, responsive websites with smooth user experiences."],
-    ["Hardware", "Exploring computer hardware and how technology drives innovation."],
-    ["Music", "Drawing inspiration from Pop, Ballad and Rap."],
-  ],
+  interests: {
+    web: {
+      title: "Web development",
+      text: "Creating modern, responsive websites with smooth user experiences.",
+    },
+    hardware: {
+      title: "Hardware",
+      text: "Exploring computer hardware and how technology drives innovation.",
+    },
+    music: {
+      title: "Music",
+      text: "Drawing inspiration from Pop, Ballad and Rap.",
+    },
+  },
   details: "Details",
-  demo: "Live demo",
   close: "Close",
   moreOnGithub: "More on GitHub",
   about:
@@ -56,16 +64,6 @@ export const en = {
     invalid: "Please check your name, email and message.",
     limited: "Too many messages. Please try again in a few minutes.",
     failed: "The message could not be sent. Please email me directly.",
-  },
-  notFound: {
-    title: "Page not found",
-    text: "The page you are looking for does not exist.",
-    home: "Back to home",
-  },
-  error: {
-    title: "Something went wrong",
-    text: "An unexpected error occurred. Please try again.",
-    retry: "Try again",
   },
   skillGroups: {
     erp: "ERP",

@@ -1,17 +1,14 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { notFound } from "next/navigation";
-import { lang } from "next/root-params";
 import { SiteHeader } from "@/components/site-header";
 import { container } from "@/components/ui/styles";
 import { dictionaries } from "@/content/dictionaries";
-import { isLocale } from "@/content/i18n";
 import { pageMetadata } from "@/content/seo";
 import { experience } from "@/content/site";
+import { getLocale } from "@/lib/locale";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const locale = await lang();
-  if (!isLocale(locale)) notFound();
+  const locale = await getLocale();
   const t = dictionaries[locale];
 
   return pageMetadata({
@@ -23,8 +20,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function ExperiencePage() {
-  const locale = await lang();
-  if (!isLocale(locale)) notFound();
+  const locale = await getLocale();
   const t = dictionaries[locale];
 
   return (

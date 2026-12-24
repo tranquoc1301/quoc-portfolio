@@ -1,11 +1,12 @@
 import Link from "next/link";
 import { LanguageMenu } from "@/components/language-menu";
-import { SectionNav } from "@/components/section-nav";
+import { SectionNav, type NavId } from "@/components/section-nav";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { dictionaries } from "@/content/dictionaries";
 import type { Locale } from "@/content/i18n";
 
-const homeSections = ["about", "projects", "skills", "contact"] as const;
+// In display order. All but "experience" are sections of the home page.
+const navIds: NavId[] = ["about", "projects", "experience", "skills", "contact"];
 
 export function SiteHeader({
   locale,
@@ -18,18 +19,12 @@ export function SiteHeader({
   const suffix = page === "home" ? "" : `/${page}`;
   // Away from the home page, section links have to lead back to it.
   const base = page === "home" ? "" : `/${locale}`;
-  const items = homeSections.map((id) => ({
-    id: id as string,
+  const items = navIds.map((id) => ({
+    id,
     title: t.nav[id],
-    href: `${base}#${id}`,
+    href: id === "experience" ? `/${locale}/${id}` : `${base}#${id}`,
   }));
-  items.splice(2, 0, {
-    id: "experience",
-    title: t.nav.experience,
-    href: `/${locale}/experience`,
-  });
-
-  const [firstName] = t.name.split(" ");
+  const [firstWord, secondWord] = t.siteTitle.split(" ");
 
   return (
     <>
@@ -44,8 +39,7 @@ export function SiteHeader({
       <header className="sticky top-2 z-20 mx-3 mt-2 rounded-full border border-line bg-surface/85 shadow-sm backdrop-blur has-[[data-slot=section-nav-trigger][data-popup-open]]:bg-surface sm:mx-8 md:top-3 md:mt-3 min-[64rem]:mx-auto min-[64rem]:max-w-[60rem]">
         <div className="flex items-center gap-x-1 py-1 pr-1.5 pl-5 md:gap-x-2 md:py-2 md:pr-2.5 lg:gap-x-4">
           <Link href={`/${locale}`} className="text-lg font-semibold tracking-tight whitespace-nowrap">
-            {firstName === "Trần" ? "Quốc" : "Quoc"}{" "}
-            <span className="text-accent">Portfolio</span>
+            {firstWord} <span className="text-accent">{secondWord}</span>
           </Link>
           <div className="order-last md:order-none md:ml-auto">
             <SectionNav

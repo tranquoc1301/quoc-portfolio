@@ -5,10 +5,13 @@ import { LazyMotion, MotionConfig } from "motion/react";
 let ready = false;
 
 const features = () =>
-  import("@/components/motion-features").then((mod) => {
-    ready = true;
-    return mod.default;
-  });
+  // Below `sm` everything that animates is hidden, so phones skip the download.
+  matchMedia("(min-width: 40rem)").matches
+    ? import("@/components/motion-features").then((mod) => {
+        ready = true;
+        return mod.default;
+      })
+    : new Promise<never>(() => {});
 
 /**
  * Whether the features have loaded. Check it before starting an element hidden:

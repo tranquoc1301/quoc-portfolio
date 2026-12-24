@@ -3,17 +3,10 @@
 import { headers } from "next/headers";
 import nodemailer from "nodemailer";
 import { profile } from "@/content/site";
+import { emptyValues, limits, type ContactState } from "@/lib/contact";
 
-export type ContactValues = { name: string; email: string; message: string };
-export type ContactState = {
-  status: "idle" | "sent" | "invalid" | "limited" | "failed";
-  // Sent back so the fields keep their text when sending does not succeed.
-  values: ContactValues;
-};
-
-const empty: ContactValues = { name: "", email: "", message: "" };
-
-// store (e.g. Redis) if spam gets through on serverless hosting.
+// Kept in memory, so each server instance counts on its own. Move this to a
+// shared store (e.g. Redis) if spam gets through on serverless hosting.
 const windowMs = 10 * 60 * 1000;
 const maxPerVisitor = 3;
 const maxTotal = 20;
@@ -33,15 +26,15 @@ export async function sendMessage(
     message: field("message"),
   };
 
-  if (field("website")) return { status: "sent", values: empty };
+  if (field("website")) return { status: "sent", values: emptyValues };
 
   if (
     !values.name ||
-    values.name.length > 100 ||
-    values.email.length > 254 ||
+    values.name.length > limits.name ||
+    values.email.length > limits.email ||
     !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email) ||
     !values.message ||
-    values.message.length > 2000
+    values.message.length > limits.message
   ) {
     return { status: "invalid", values };
   }
@@ -79,5 +72,5 @@ export async function sendMessage(
     return { status: "failed", values };
   }
 
-  return { status: "sent", values: empty };
+  return { status: "sent", values: emptyValues };
 }
