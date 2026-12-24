@@ -182,8 +182,8 @@ export const experience: {
         label: { en: "Customization", vi: "Tùy chỉnh", ja: "カスタマイズ" },
         text: {
           en: "Customized data models, views and business logic with Python and XML.",
-          vi: "Tùy chỉnh dữ liệu, giao diện và quy trình xử lý bằng Python, XML.",
-          ja: "PythonとXMLでデータ、画面、業務ロジックをカスタマイズ。",
+          vi: "Tùy chỉnh mô hình dữ liệu, giao diện và logic nghiệp vụ bằng Python, XML.",
+          ja: "PythonとXMLでデータモデル、画面、業務ロジックをカスタマイズ。",
         },
       },
     ],
