@@ -11,8 +11,10 @@ import {
   X,
   type LucideIcon,
 } from "lucide-react";
+import { m } from "motion/react";
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
+import { MotionProvider } from "@/components/motion-provider";
 import {
   DropdownMenu,
   DropdownMenuLinkItem,
@@ -40,6 +42,8 @@ export function SectionNav({
   current?: string;
 }) {
   const [active, setActive] = useState<string>();
+  // Unique per header: Next.js keeps the previous page mounted but hidden.
+  const pillId = useId();
   const trigger = useRef<HTMLButtonElement>(null);
   // Set while a menu opened from the keyboard has not focused an item yet.
   const openedByKey = useRef(false);
@@ -74,22 +78,34 @@ export function SectionNav({
   return (
     <>
       <nav aria-label={label} className="hidden md:block">
-        <ul className="flex gap-1">
-          {items.map(({ id, title, href }) => {
-            const Anchor = anchor(href);
-            return (
-              <li key={id}>
-                <Anchor
-                  href={href}
-                  aria-current={mark(id)}
-                  className="block rounded-full px-3 py-1.5 text-sm font-medium text-muted hover:text-fg aria-current:bg-accent aria-current:text-on-accent"
-                >
-                  {title}
-                </Anchor>
-              </li>
-            );
-          })}
-        </ul>
+        <MotionProvider>
+          {/* layoutRoot: the header is sticky, so page scroll must not move the pill. */}
+          <m.ul layoutRoot className="flex gap-1">
+            {items.map(({ id, title, href }) => {
+              const Anchor = anchor(href);
+              return (
+                <li key={id}>
+                  <Anchor
+                    href={href}
+                    aria-current={mark(id)}
+                    className="relative isolate block rounded-full px-3 py-1.5 text-sm font-medium text-muted transition-colors duration-200 hover:text-fg aria-current:text-on-accent"
+                  >
+                    {marked === id && (
+                      <m.span
+                        aria-hidden
+                        layoutId={pillId}
+                        // Inline, so the corners stay round while it stretches.
+                        style={{ borderRadius: 9999 }}
+                        className="absolute inset-0 -z-10 bg-accent"
+                      />
+                    )}
+                    {title}
+                  </Anchor>
+                </li>
+              );
+            })}
+          </m.ul>
+        </MotionProvider>
       </nav>
       <DropdownMenu
         modal={false}

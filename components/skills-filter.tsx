@@ -1,7 +1,9 @@
 "use client";
 
+import { AnimatePresence, m } from "motion/react";
 import Image from "next/image";
 import { useState } from "react";
+import { MotionProvider } from "@/components/motion-provider";
 
 // Logos that are written words: they need more of the tile to stay legible.
 const wordmarks = new Set(["odoo.svg", "node.svg", "mysql.svg"]);
@@ -65,17 +67,26 @@ export function SkillsFilter({
           </button>
         ))}
       </div>
-      <ul className="hidden grid-cols-3 gap-3 sm:grid lg:grid-cols-4">
-        {shown.map(({ name, icon }) => (
-          <li
-            key={name}
-            className="flex items-center gap-3 rounded-xl border border-line bg-surface p-3 text-sm font-medium"
-          >
-            <SkillIcon icon={icon} className="size-10 rounded-lg" />
-            {name}
-          </li>
-        ))}
-      </ul>
+      <MotionProvider>
+        {/* Relative: tiles on their way out are positioned against the list. */}
+        <ul className="relative hidden grid-cols-3 gap-3 sm:grid lg:grid-cols-4">
+          <AnimatePresence initial={false} mode="popLayout">
+            {shown.map(({ name, icon }) => (
+              <m.li
+                key={name}
+                layout="position"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                className="flex items-center gap-3 rounded-xl border border-line bg-surface p-3 text-sm font-medium"
+              >
+                <SkillIcon icon={icon} className="size-10 rounded-lg" />
+                {name}
+              </m.li>
+            ))}
+          </AnimatePresence>
+        </ul>
+      </MotionProvider>
     </>
   );
 }
