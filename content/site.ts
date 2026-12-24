@@ -125,8 +125,6 @@ export const spokenLanguages = [
   ["japanese", "japanese.svg"],
 ] as const;
 
-type Point = { label?: string; text: string };
-
 // Newest first.
 export const experience: {
   company: string;
@@ -134,57 +132,86 @@ export const experience: {
   role: string;
   period: Text;
   intro?: Text;
-  points: Record<Locale, Point[]>;
+  points: { label: Text; text: Text }[];
+  tags: string[];
 }[] = [
   {
     company: "A1 Consulting",
     logo: "/icons/a1-consulting.svg",
     role: "Technical Consultant (Fresher)",
-    period: { en: "03/26–12/26", vi: "03/26–12/26", ja: "03/26–12/26" },
+    period: { en: "03/2026 – 12/2026", vi: "03/2026 – 12/2026", ja: "2026/03 – 2026/12" },
     intro: {
-      en: "Designed solutions and developed custom features on Odoo 19, from requirement analysis to implementation.",
-      vi: "Thiết kế giải pháp và phát triển tính năng tùy chỉnh trên Odoo 19, từ phân tích yêu cầu đến triển khai.",
-      ja: "Odoo 19で、要件分析から実装まで、ソリューションの設計とカスタム機能の開発を担当しました。",
+      en: "Designed and developed features on Odoo 19, an enterprise management system.",
+      vi: "Thiết kế và phát triển tính năng trên phần mềm quản lý doanh nghiệp Odoo 19.",
+      ja: "企業向け業務管理システムOdoo 19の機能を設計・開発しました。",
     },
-    points: {
-      en: [
-        { label: "Manufacturing", text: "Proposed and developed solutions for production planning, bills of materials and manufacturing order tracking." },
-        { label: "Quality", text: "Proposed and developed solutions for quality control points and inspections across production stages." },
-        { label: "Maintenance", text: "Proposed and developed solutions for preventive maintenance schedules and maintenance requests." },
-        { label: "Development", text: "Customized models, views and business logic using Python and XML." },
-      ],
-      vi: [
-        { label: "Manufacturing", text: "Đề xuất và phát triển giải pháp cho kế hoạch sản xuất, định mức nguyên vật liệu (BoM) và theo dõi lệnh sản xuất." },
-        { label: "Quality", text: "Đề xuất và phát triển giải pháp cho điểm kiểm soát chất lượng và kiểm tra ở các công đoạn sản xuất." },
-        { label: "Maintenance", text: "Đề xuất và phát triển giải pháp cho lịch bảo trì phòng ngừa và yêu cầu bảo trì." },
-        { label: "Development", text: "Tùy chỉnh model, view và logic nghiệp vụ bằng Python và XML." },
-      ],
-      ja: [
-        { label: "製造", text: "生産計画、部品表（BoM）、製造オーダーの進捗管理に関するソリューションを提案・開発しました。" },
-        { label: "品質管理", text: "生産工程ごとの品質管理ポイントと検査に関するソリューションを提案・開発しました。" },
-        { label: "設備保全", text: "予防保全スケジュールと保全依頼に関するソリューションを提案・開発しました。" },
-        { label: "開発", text: "PythonとXMLでモデル、ビュー、業務ロジックをカスタマイズしました。" },
-      ],
-    },
+    points: [
+      {
+        label: { en: "Requirements", vi: "Tiếp nhận yêu cầu", ja: "要件の引き継ぎ" },
+        text: {
+          en: "Took over business analysis results from the Functional Consultant.",
+          vi: "Tiếp nhận kết quả phân tích nghiệp vụ từ Functional Consultant.",
+          ja: "Functional Consultantから業務分析の結果を引き継ぎ。",
+        },
+      },
+      {
+        label: { en: "Manufacturing", vi: "Sản xuất", ja: "製造" },
+        text: {
+          en: "Built features for production planning, bills of materials and manufacturing orders.",
+          vi: "Xây dựng tính năng kế hoạch sản xuất, định mức nguyên vật liệu và lệnh sản xuất.",
+          ja: "生産計画、部品表（BoM）、製造オーダーの機能を開発。",
+        },
+      },
+      {
+        label: { en: "Quality", vi: "Chất lượng", ja: "品質管理" },
+        text: {
+          en: "Built features for quality control points and checks at each production stage.",
+          vi: "Xây dựng tính năng điểm kiểm soát và kiểm tra chất lượng theo công đoạn.",
+          ja: "工程ごとの品質管理ポイントと品質検査の機能を開発。",
+        },
+      },
+      {
+        label: { en: "Maintenance", vi: "Bảo trì", ja: "設備保全" },
+        text: {
+          en: "Built features for preventive maintenance schedules and equipment maintenance requests.",
+          vi: "Xây dựng tính năng lịch bảo trì phòng ngừa và yêu cầu bảo trì thiết bị.",
+          ja: "予防保全スケジュールと設備の保全依頼の機能を開発。",
+        },
+      },
+      {
+        label: { en: "Customization", vi: "Tùy chỉnh", ja: "カスタマイズ" },
+        text: {
+          en: "Customized data models, views and business logic with Python and XML.",
+          vi: "Tùy chỉnh mô hình dữ liệu, giao diện và logic nghiệp vụ bằng Python, XML.",
+          ja: "PythonとXMLでデータモデル、画面、業務ロジックをカスタマイズ。",
+        },
+      },
+    ],
+    tags: ["Odoo 19", "Python", "XML"],
   },
   {
     company: "Sun Asterisk",
     logo: "/icons/sun-asterisk.svg",
-    role: "Frontend Intern",
-    period: { en: "11/25–01/26", vi: "11/25–01/26", ja: "11/25–01/26" },
-    points: {
-      en: [
-        { text: "Collaborated on team projects, implementing Git Flow methodology and GitHub Pull Request workflows." },
-        { text: "Developed responsive web features using React.js and TypeScript under senior developer guidance." },
-      ],
-      vi: [
-        { text: "Phối hợp trong các dự án nhóm, áp dụng Git Flow và quy trình Pull Request trên GitHub." },
-        { text: "Phát triển tính năng web responsive bằng React.js và TypeScript dưới sự hướng dẫn của lập trình viên senior." },
-      ],
-      ja: [
-        { text: "チームプロジェクトに参加し、Git FlowとGitHubのPull Requestを使った開発を行いました。" },
-        { text: "シニア開発者の指導のもと、React.jsとTypeScriptでレスポンシブなWeb機能を開発しました。" },
-      ],
-    },
+    role: "Frontend Developer (Intern)",
+    period: { en: "11/2025 – 01/2026", vi: "11/2025 – 01/2026", ja: "2025/11 – 2026/01" },
+    points: [
+      {
+        label: { en: "Frontend", vi: "Frontend", ja: "フロントエンド" },
+        text: {
+          en: "Developed responsive web features in React.js and TypeScript, guided by senior developers.",
+          vi: "Phát triển tính năng web responsive bằng React.js và TypeScript, dưới sự hướng dẫn của lập trình viên senior.",
+          ja: "シニア開発者の指導のもと、React.jsとTypeScriptでレスポンシブなWeb機能を開発。",
+        },
+      },
+      {
+        label: { en: "Teamwork", vi: "Làm việc nhóm", ja: "チーム開発" },
+        text: {
+          en: "Collaborated on team projects using Git Flow and GitHub Pull Request workflows.",
+          vi: "Phối hợp trong dự án nhóm theo Git Flow và quy trình Pull Request trên GitHub.",
+          ja: "Git FlowとGitHubのPull Requestを使ったチーム開発に参加。",
+        },
+      },
+    ],
+    tags: ["React", "TypeScript", "Git/GitHub"],
   },
 ];
