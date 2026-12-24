@@ -53,6 +53,5 @@ export function pageMetadata({
       locale: ogLocales[locale],
       alternateLocale: locales.filter((l) => l !== locale).map((l) => ogLocales[l]),
     },
-    twitter: { card: "summary_large_image", title, description },
   };
 }
