@@ -59,16 +59,6 @@ export const vi: Dictionary = {
     limited: "Bạn gửi hơi nhiều. Vui lòng thử lại sau vài phút.",
     failed: "Chưa gửi được tin nhắn. Vui lòng gửi email trực tiếp cho tôi.",
   },
-  notFound: {
-    title: "Không tìm thấy trang",
-    text: "Trang bạn tìm không tồn tại.",
-    home: "Về trang chủ",
-  },
-  error: {
-    title: "Đã xảy ra lỗi",
-    text: "Đã có lỗi không mong muốn. Vui lòng thử lại.",
-    retry: "Thử lại",
-  },
   skillGroups: {
     erp: "ERP",
     frontend: "Frontend",

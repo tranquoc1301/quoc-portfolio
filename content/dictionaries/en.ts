@@ -57,16 +57,6 @@ export const en = {
     limited: "Too many messages. Please try again in a few minutes.",
     failed: "The message could not be sent. Please email me directly.",
   },
-  notFound: {
-    title: "Page not found",
-    text: "The page you are looking for does not exist.",
-    home: "Back to home",
-  },
-  error: {
-    title: "Something went wrong",
-    text: "An unexpected error occurred. Please try again.",
-    retry: "Try again",
-  },
   skillGroups: {
     erp: "ERP",
     frontend: "Frontend",

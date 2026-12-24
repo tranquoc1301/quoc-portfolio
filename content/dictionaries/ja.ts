@@ -59,16 +59,6 @@ export const ja: Dictionary = {
     limited: "送信回数が多すぎます。数分後にもう一度お試しください。",
     failed: "送信できませんでした。お手数ですが、メールで直接ご連絡ください。",
   },
-  notFound: {
-    title: "ページが見つかりません",
-    text: "お探しのページは存在しません。",
-    home: "ホームに戻る",
-  },
-  error: {
-    title: "問題が発生しました",
-    text: "予期しないエラーが発生しました。もう一度お試しください。",
-    retry: "再試行",
-  },
   skillGroups: {
     erp: "ERP",
     frontend: "フロントエンド",
