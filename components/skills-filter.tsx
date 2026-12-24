@@ -3,7 +3,7 @@
 import { AnimatePresence, m } from "motion/react";
 import Image from "next/image";
 import { useState } from "react";
-import { MotionProvider } from "@/components/motion-provider";
+import { MotionProvider, motionReady } from "@/components/motion-provider";
 
 // Logos that are written words: they need more of the tile to stay legible.
 const wordmarks = new Set(["odoo.svg", "node.svg", "mysql.svg"]);
@@ -24,6 +24,7 @@ export function SkillsFilter({
   groups: Group[];
 }) {
   const [active, setActive] = useState("all");
+  const [fadeIn, setFadeIn] = useState(false);
   const shown = groups
     .filter((g) => active === "all" || g.id === active)
     .flatMap((g) => g.items);
@@ -60,7 +61,10 @@ export function SkillsFilter({
             key={g.id}
             type="button"
             aria-pressed={active === g.id}
-            onClick={() => setActive(g.id)}
+            onClick={() => {
+              setActive(g.id);
+              setFadeIn(motionReady());
+            }}
             className="cursor-pointer rounded-full border border-line bg-surface px-4 py-1.5 text-sm font-medium hover:border-accent aria-pressed:border-accent aria-pressed:bg-accent aria-pressed:text-on-accent"
           >
             {g.title}
@@ -75,7 +79,7 @@ export function SkillsFilter({
               <m.li
                 key={name}
                 layout="position"
-                initial={{ opacity: 0 }}
+                initial={fadeIn && { opacity: 0 }}
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
                 className="flex items-center gap-3 rounded-xl border border-line bg-surface p-3 text-sm font-medium"

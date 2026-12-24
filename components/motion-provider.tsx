@@ -2,8 +2,19 @@
 
 import { LazyMotion, MotionConfig } from "motion/react";
 
+let ready = false;
+
 const features = () =>
-  import("@/components/motion-features").then((mod) => mod.default);
+  import("@/components/motion-features").then((mod) => {
+    ready = true;
+    return mod.default;
+  });
+
+/**
+ * Whether the features have loaded. Check it before starting an element hidden:
+ * without them, nothing would animate it back into view.
+ */
+export const motionReady = () => ready;
 
 /** Wraps `m.*` elements. Until the features load, they render without animating. */
 export function MotionProvider({ children }: { children: React.ReactNode }) {
