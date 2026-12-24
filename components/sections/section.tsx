@@ -16,7 +16,7 @@ export function Section({
     <section
       id={id}
       aria-labelledby={`${id}-title`}
-      className={`${container} scroll-mt-14 py-10 sm:py-20 md:scroll-mt-16`}
+      className={`${container} scroll-mt-16 py-10 sm:py-20 md:scroll-mt-18`}
     >
       <Reveal>
         <div className="mx-auto mb-7 max-w-2xl sm:mb-10 text-center">

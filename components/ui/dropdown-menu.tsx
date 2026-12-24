@@ -28,7 +28,7 @@ function DropdownMenuTrigger({
 function DropdownMenuContent({ className, ...props }: MenuPrimitive.Popup.Props) {
   return (
     <MenuPrimitive.Portal>
-      <MenuPrimitive.Positioner align="end" sideOffset={6} className="z-30">
+      <MenuPrimitive.Positioner align="end" sideOffset={14} className="z-30">
         <MenuPrimitive.Popup
           data-slot="dropdown-menu-content"
           className={cn(
@@ -42,7 +42,7 @@ function DropdownMenuContent({ className, ...props }: MenuPrimitive.Popup.Props)
   );
 }
 
-/** A full-width panel that slides out from under `anchor`, over a dimmed page. */
+/** A panel as wide as `anchor` that slides out below it, over a dimmed page. */
 function DropdownMenuPanel({
   className,
   anchor,
@@ -57,13 +57,14 @@ function DropdownMenuPanel({
       />
       <MenuPrimitive.Positioner
         anchor={anchor}
-        collisionPadding={0}
+        sideOffset={8}
+        collisionPadding={8}
         className="z-10 w-(--anchor-width) md:hidden"
       >
         <MenuPrimitive.Popup
           data-slot="dropdown-menu-panel"
           className={cn(
-            "max-h-(--available-height) overflow-y-auto overscroll-contain rounded-b-2xl border-b border-line bg-surface p-2.5 shadow-lg outline-none transition-[translate,opacity] duration-200 data-ending-style:-translate-y-3 data-ending-style:opacity-0 data-starting-style:-translate-y-3 data-starting-style:opacity-0 motion-reduce:transition-none sm:px-5.5",
+            "max-h-(--available-height) overflow-y-auto overscroll-contain rounded-2xl border border-line bg-surface p-2.5 shadow-lg outline-none transition-[translate,opacity] duration-200 data-ending-style:-translate-y-3 data-ending-style:opacity-0 data-starting-style:-translate-y-3 data-starting-style:opacity-0 motion-reduce:transition-none",
             className,
           )}
           {...props}

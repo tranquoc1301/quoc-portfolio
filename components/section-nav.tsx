@@ -73,6 +73,8 @@ export function SectionNav({
   const marked = current ?? active;
   // A bare hash stays a native link; other pages navigate on the client.
   const anchor = (href: string) => (href.startsWith("#") ? "a" : Link);
+  // From the home page, a link that goes to another page instead of scrolling.
+  const leaves = (href: string) => !current && !href.startsWith("#");
   const mark = (id: string) => (marked === id ? "true" : undefined);
 
   return (
@@ -88,7 +90,7 @@ export function SectionNav({
                   <Anchor
                     href={href}
                     aria-current={mark(id)}
-                    className="relative isolate block rounded-full px-3 py-1.5 text-sm font-medium text-muted transition-colors duration-200 hover:text-fg aria-current:text-on-accent"
+                    className="relative isolate flex items-center gap-1 rounded-full px-2.5 py-1.5 text-sm font-medium whitespace-nowrap text-muted transition-colors duration-200 hover:text-fg aria-current:text-accent lg:px-3"
                   >
                     {marked === id && (
                       <m.span
@@ -96,10 +98,13 @@ export function SectionNav({
                         layoutId={pillId}
                         // Inline, so the corners stay round while it stretches.
                         style={{ borderRadius: 9999 }}
-                        className="absolute inset-0 -z-10 bg-accent"
+                        className="absolute inset-0 -z-10 bg-accent/10"
                       />
                     )}
                     {title}
+                    {leaves(href) && (
+                      <ArrowRight aria-hidden className="size-3.5 shrink-0" />
+                    )}
                   </Anchor>
                 </li>
               );
@@ -150,8 +155,7 @@ export function SectionNav({
               >
                 <Icon aria-hidden className="size-5 shrink-0" />
                 {title}
-                {/* From the home page, this one leaves for another page. */}
-                {!current && !href.startsWith("#") && (
+                {leaves(href) && (
                   <ArrowRight aria-hidden className="ml-auto size-4 shrink-0" />
                 )}
               </DropdownMenuLinkItem>
