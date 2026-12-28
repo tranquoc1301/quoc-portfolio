@@ -23,7 +23,8 @@ server you reuse or 3457 for your own, and open pages on that same port.
 
 ## 2. Scope
 
-Check the pages the change touches: `/{locale}` and `/{locale}/experience`.
+Check the pages the change touches: `/{locale}`, `/{locale}/experience` and
+`/{locale}/projects/{slug}`.
 
 | Axis     | Values                              |
 | -------- | ----------------------------------- |
