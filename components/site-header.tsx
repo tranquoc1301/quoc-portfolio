@@ -12,12 +12,14 @@ const navIds: NavId[] = ["about", "projects", "experience", "skills", "contact"]
 export function SiteHeader({
   locale,
   page,
+  path = page === "home" ? "" : `/${page}`,
 }: {
   locale: Locale;
-  page: "home" | "experience";
+  page: "home" | "experience" | "projects";
+  /** Path after the locale, kept when the language changes. */
+  path?: string;
 }) {
   const t = dictionaries[locale];
-  const suffix = page === "home" ? "" : `/${page}`;
   // Away from the home page, section links have to lead back to it.
   const base = page === "home" ? "" : `/${locale}`;
   const items = navIds.map((id) => ({
@@ -54,7 +56,7 @@ export function SiteHeader({
             />
           </div>
           <div className="ml-auto flex items-center gap-1 md:ml-0">
-            <LanguageMenu label={t.language} current={locale} suffix={suffix} />
+            <LanguageMenu label={t.language} current={locale} suffix={path} />
             <ThemeToggle label={t.theme} names={t.themeNames} />
           </div>
         </div>

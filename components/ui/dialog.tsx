@@ -52,17 +52,4 @@ function DialogTitle({ className, ...props }: DialogPrimitive.Title.Props) {
   );
 }
 
-function DialogDescription({
-  className,
-  ...props
-}: DialogPrimitive.Description.Props) {
-  return (
-    <DialogPrimitive.Description
-      data-slot="dialog-description"
-      className={cn("leading-relaxed text-muted", className)}
-      {...props}
-    />
-  );
-}
-
-export { Dialog, DialogContent, DialogDescription, DialogTitle, DialogTrigger };
+export { Dialog, DialogContent, DialogTitle, DialogTrigger };

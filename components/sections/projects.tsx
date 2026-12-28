@@ -1,13 +1,7 @@
 import { ArrowUpRight } from "lucide-react";
 import Image from "next/image";
+import Link from "next/link";
 import { Section } from "@/components/sections/section";
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogTitle,
-  DialogTrigger,
-} from "@/components/ui/dialog";
 import {
   card,
   external,
@@ -17,9 +11,8 @@ import {
 } from "@/components/ui/styles";
 import { dictionaries } from "@/content/dictionaries";
 import type { Locale } from "@/content/i18n";
-import { profile, projects } from "@/content/site";
-
-type Project = (typeof projects)[number];
+import { projectPath } from "@/content/seo";
+import { profile, projects, type Project } from "@/content/site";
 
 export function Projects({ locale }: { locale: Locale }) {
   const t = dictionaries[locale];
@@ -32,14 +25,13 @@ export function Projects({ locale }: { locale: Locale }) {
             key={project.link}
             className={`${card} flex flex-col overflow-hidden hover:border-accent`}
           >
-            <div className="aspect-video border-b border-line">
-              <Image
-                src={project.image}
-                alt={project.title[locale]}
-                sizes="(min-width: 768px) 30rem, 100vw"
-                className="size-full object-cover object-top"
-              />
-            </div>
+            {/* The ratio is on the image: a wrapper would grow with a taller screenshot. */}
+            <Image
+              src={project.image}
+              alt={project.imageAlt[locale]}
+              sizes="(min-width: 768px) 30rem, 100vw"
+              className="aspect-video w-full border-b border-line object-cover object-top"
+            />
             <div className="flex flex-1 flex-col p-5 sm:p-6">
               <ProjectBody project={project} locale={locale} />
             </div>
@@ -79,40 +71,15 @@ function ProjectBody({
         ))}
       </ul>
       <div className="mt-auto flex flex-wrap items-center justify-between gap-3">
-        <Dialog>
-          <DialogTrigger className={primary}>
-            {t.details}
-            <span className="sr-only">: {project.title[locale]}</span>
-          </DialogTrigger>
-          <DialogContent closeLabel={t.close}>
-            <Image
-              src={project.image}
-              alt={project.title[locale]}
-              sizes="(min-width: 768px) 42rem, 100vw"
-              className="h-auto w-full border-b border-line"
-            />
-            <div className="p-5 sm:p-8">
-              <DialogTitle className="pr-10">
-                {project.title[locale]}
-              </DialogTitle>
-              <DialogDescription className="mt-3">
-                {project.description[locale]}
-              </DialogDescription>
-              <ul className="mt-5 list-disc space-y-2 pl-5 text-sm leading-relaxed marker:text-accent">
-                {project.highlights[locale].map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
-              <p className="mt-5 text-sm text-muted">
-                {project.tags.join(", ")}
-              </p>
-              <a href={project.link} {...external} className={`${outline} mt-6`}>
-                {t.source}
-                <ArrowUpRight aria-hidden className="size-4" />
-              </a>
-            </div>
-          </DialogContent>
-        </Dialog>
+        {/* The page is static, so prefetch all of it: it opens without a wait. */}
+        <Link
+          href={`/${locale}${projectPath(project.slug)}`}
+          prefetch
+          className={primary}
+        >
+          {t.details}
+          <span className="sr-only">: {project.title[locale]}</span>
+        </Link>
         <a href={project.link} {...external} className={textLink}>
           {t.source}
           <span className="sr-only">: {project.title[locale]}</span>
