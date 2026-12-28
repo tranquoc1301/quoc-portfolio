@@ -7,7 +7,7 @@ Built with Next.js 16 (App Router), React 19, Tailwind CSS 4 and TypeScript, and
 ## Features
 
 - Multilingual routes (`/en`, `/vi`, `/ja`); `proxy.ts` redirects to the right locale based on the `Accept-Language` header.
-- Home page with hero, projects, about, skills and contact sections, plus a separate experience page and one page per project.
+- Home page with hero, about, projects, skills, education and contact sections, plus a separate experience page and one page per project.
 - Contact form that sends real email through Gmail SMTP (nodemailer), with a honeypot field, validation and in-memory rate limiting.
 - Full SEO setup: metadata, canonical URLs, hreflang, Open Graph, Twitter cards, sitemap, robots and JSON-LD.
 - Localized 404 and error pages.

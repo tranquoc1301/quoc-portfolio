@@ -4,6 +4,7 @@ import {
   ArrowRight,
   Briefcase,
   Folder,
+  GraduationCap,
   Mail,
   Menu,
   User,
@@ -26,12 +27,13 @@ const icons = {
   projects: Folder,
   experience: Briefcase,
   skills: Wrench,
+  education: GraduationCap,
   contact: Mail,
 };
 
 export type NavId = keyof typeof icons;
 
-/** Header links that mark the section currently being read. A panel under the header on phones. */
+/** Header links that mark the section currently being read. A panel under the header below `lg`. */
 export function SectionNav({
   label,
   items,
@@ -80,7 +82,7 @@ export function SectionNav({
 
   return (
     <>
-      <nav aria-label={label} className="hidden md:block">
+      <nav aria-label={label} className="hidden lg:block">
         <MotionProvider>
           {/* layoutRoot: the header is sticky, so page scroll must not move the pill. */}
           <m.ul layoutRoot className="flex gap-1">
@@ -91,7 +93,7 @@ export function SectionNav({
                   <Anchor
                     href={href}
                     aria-current={mark(id)}
-                    className="relative isolate flex items-center gap-1 rounded-full px-2.5 py-1.5 text-sm font-medium whitespace-nowrap text-muted transition-colors duration-200 hover:text-fg aria-current:text-accent lg:px-3"
+                    className="relative isolate flex items-center gap-1 rounded-full px-3 py-1.5 text-sm font-medium whitespace-nowrap text-muted transition-colors duration-200 hover:text-fg aria-current:text-accent"
                   >
                     {marked === id && (
                       <m.span
@@ -128,7 +130,7 @@ export function SectionNav({
           data-slot="section-nav-trigger"
           aria-label={label}
           title={label}
-          className="group size-11 md:hidden"
+          className="group size-11 lg:hidden"
         >
           <Menu aria-hidden className="size-5 group-data-popup-open:hidden" />
           <X aria-hidden className="hidden size-5 group-data-popup-open:block" />

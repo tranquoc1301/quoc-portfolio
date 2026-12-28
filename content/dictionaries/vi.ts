@@ -13,6 +13,7 @@ export const vi: Dictionary = {
     label: "Điều hướng chính",
     projects: "Dự án",
     skills: "Kỹ năng",
+    education: "Học vấn",
     experience: "Kinh nghiệm",
     about: "Giới thiệu",
     contact: "Liên hệ",
@@ -30,6 +31,10 @@ export const vi: Dictionary = {
   viewProjects: "Xem dự án",
   projectsText: "Các dự án cá nhân, mỗi dự án là một cơ hội học hỏi.",
   skillsText: "Công nghệ và công cụ tôi sử dụng.",
+  education: {
+    text: "Quá trình học tập và nền tảng chuyên môn.",
+    thesis: "Đồ án tốt nghiệp",
+  },
   all: "Tất cả",
   filterLabel: "Lọc kỹ năng theo nhóm",
   copy: "Sao chép email",

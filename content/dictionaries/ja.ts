@@ -13,6 +13,7 @@ export const ja: Dictionary = {
     label: "メインナビゲーション",
     projects: "制作物",
     skills: "スキル",
+    education: "学歴",
     experience: "職歴",
     about: "自己紹介",
     contact: "お問い合わせ",
@@ -30,6 +31,10 @@ export const ja: Dictionary = {
   viewProjects: "制作物を見る",
   projectsText: "学びと成長の機会として取り組んだ個人プロジェクトです。",
   skillsText: "使用している技術とツールです。",
+  education: {
+    text: "これまでの学業と専門分野の基礎をご紹介します。",
+    thesis: "卒業制作",
+  },
   all: "すべて",
   filterLabel: "カテゴリーでスキルを絞り込む",
   copy: "メールアドレスをコピー",

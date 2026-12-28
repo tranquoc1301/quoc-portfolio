@@ -242,3 +242,43 @@ export const experience: {
     tags: ["React", "TypeScript", "Git/GitHub"],
   },
 ];
+
+// Newest first.
+export const education: {
+  name: Text;
+  logo: string;
+  period: string;
+  major?: Text;
+  // Without a label it is the graduation project; `project` is its slug in `projects`.
+  results?: { label?: Text; value: string; outOf?: string; project?: string }[];
+}[] = [
+  {
+    name: {
+      en: "Danang University of Science and Technology",
+      vi: "Trường Đại học Bách khoa – Đại học Đà Nẵng",
+      ja: "ダナン工科大学",
+    },
+    logo: "/education/dut.webp",
+    period: "2022 – 2026",
+    major: {
+      en: "Information Technology – Japanese Language",
+      vi: "Công nghệ thông tin – Ngoại ngữ Nhật",
+      ja: "情報技術・日本語コース",
+    },
+    results: [
+      { label: { en: "GPA", vi: "GPA", ja: "GPA" }, value: "3.40", outOf: "4.0" },
+      { value: "8.50", outOf: "10", project: "codelab" },
+      { label: { en: "JLPT", vi: "JLPT", ja: "JLPT" }, value: "N3" },
+      { label: { en: "English", vi: "Tiếng Anh", ja: "英語" }, value: "B1" },
+    ],
+  },
+  {
+    name: {
+      en: "Nguyen Trai High School",
+      vi: "Trường THPT Nguyễn Trãi",
+      ja: "グエンチャイ高校",
+    },
+    logo: "/education/nguyen-trai.webp",
+    period: "2020 – 2022",
+  },
+];
