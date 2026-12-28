@@ -5,7 +5,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { JsonLd } from "@/components/json-ld";
 import { SiteHeader } from "@/components/site-header";
-import { card, container, external, outline, textLink } from "@/components/ui/styles";
+import { card, container, external, outline, tag, textLink } from "@/components/ui/styles";
 import { dictionaries } from "@/content/dictionaries";
 import { defaultLocale } from "@/content/i18n";
 import { pageMetadata, personId, projectPath, siteUrl } from "@/content/seo";
@@ -98,9 +98,11 @@ export default async function ProjectPage({ params }: Props) {
                   <li key={item}>{item}</li>
                 ))}
               </ul>
-              <p className="mt-5 text-sm text-muted">
-                {project.tags.join(", ")}
-              </p>
+              <ul className="mt-5 flex flex-wrap gap-1.5">
+                {project.tags.map((technology) => (
+                  <li key={technology} className={tag}>{technology}</li>
+                ))}
+              </ul>
               <a href={project.link} {...external} className={`${outline} mt-6`}>
                 {t.source}
                 <ArrowUpRight aria-hidden className="size-4" />

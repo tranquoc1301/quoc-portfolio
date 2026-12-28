@@ -19,6 +19,7 @@ export const projects: {
   tags: string[];
   // Imported, so Next.js knows the size and reserves the right space.
   image: StaticImageData;
+  preview: { image: StaticImageData; crop: string; sizes: string };
   imageAlt: Text;
   highlights: Record<Locale, string[]>;
 }[] = [
@@ -37,6 +38,12 @@ export const projects: {
     },
     link: "https://github.com/tranquoc1301/CodeLab",
     image: codelabProblems,
+    preview: {
+      image: codelabProblems,
+      // On phones, frame the first three problem titles.
+      crop: "w-[360%] -translate-x-[30.5%] -translate-y-[48.5%] sm:w-[145%] sm:-translate-x-1/2 sm:-translate-y-[16%]",
+      sizes: "(min-width: 768px) 43rem, (min-width: 640px) 145vw, 360vw",
+    },
     imageAlt: {
       en: "Problems page with topic filters, a search box and a list of exercises labeled by difficulty.",
       vi: "Trang danh sách bài tập với bộ lọc chủ đề, ô tìm kiếm và nhãn độ khó của từng bài.",
@@ -79,6 +86,11 @@ export const projects: {
     },
     link: "https://github.com/tranquoc1301/quoc-portfolio",
     image: portfolioHome,
+    preview: {
+      image: portfolioHome,
+      crop: "w-[165%] -translate-x-1/2 -translate-y-[19.5%]",
+      sizes: "(min-width: 768px) 49rem, 165vw",
+    },
     imageAlt: {
       en: "English home page in light mode, with a greeting, a short introduction and two buttons.",
       vi: "Trang chủ tiếng Anh ở chế độ sáng, gồm lời chào, đoạn giới thiệu ngắn và hai nút bấm.",

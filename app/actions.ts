@@ -3,7 +3,7 @@
 import { headers } from "next/headers";
 import nodemailer from "nodemailer";
 import { profile } from "@/content/site";
-import { emptyValues, limits, type ContactState } from "@/lib/contact";
+import { emptyValues, fields, limits, type ContactState } from "@/lib/contact";
 
 // Kept in memory, so each server instance counts on its own. Move this to a
 // shared store (e.g. Redis) if spam gets through on serverless hosting.
@@ -28,15 +28,16 @@ export async function sendMessage(
 
   if (field("website")) return { status: "sent", values: emptyValues };
 
-  if (
-    !values.name ||
-    values.name.length > limits.name ||
-    values.email.length > limits.email ||
-    !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email) ||
-    !values.message ||
-    values.message.length > limits.message
-  ) {
-    return { status: "invalid", values };
+  const errors: NonNullable<ContactState["errors"]> = {};
+  for (const key of fields) {
+    if (!values[key]) errors[key] = "required";
+    else if (values[key].length > limits[key]) errors[key] = "tooLong";
+  }
+  if (!errors.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email)) {
+    errors.email = "invalidEmail";
+  }
+  if (Object.keys(errors).length) {
+    return { status: "invalid", values, errors };
   }
 
   const ip =
@@ -67,8 +68,8 @@ export async function sendMessage(
         subject: `Portfolio: ${values.name}`,
         text: `${values.message}\n\n${values.name} <${values.email}>`,
       });
-  } catch (error) {
-    console.error("Contact form: sending failed.", error);
+  } catch {
+    console.error("Contact form: sending failed.");
     return { status: "failed", values };
   }
 

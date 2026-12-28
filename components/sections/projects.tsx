@@ -7,6 +7,7 @@ import {
   external,
   outline,
   primary,
+  tag,
   textLink,
 } from "@/components/ui/styles";
 import { dictionaries } from "@/content/dictionaries";
@@ -23,15 +24,16 @@ export function Projects({ locale }: { locale: Locale }) {
         {projects.map((project) => (
           <li
             key={project.link}
-            className={`${card} flex flex-col overflow-hidden hover:border-accent`}
+            className={`${card} relative flex flex-col overflow-hidden transition-[border-color] duration-150 hover:border-accent focus-within:border-accent`}
           >
-            {/* The ratio is on the image: a wrapper would grow with a taller screenshot. */}
-            <Image
-              src={project.image}
-              alt={project.imageAlt[locale]}
-              sizes="(min-width: 768px) 30rem, 100vw"
-              className="aspect-video w-full border-b border-line object-cover object-top"
-            />
+            <div className="aspect-video shrink-0 overflow-hidden border-b border-line">
+              <Image
+                src={project.preview.image}
+                alt={project.imageAlt[locale]}
+                sizes={project.preview.sizes}
+                className={`relative left-1/2 h-auto max-w-none dark:brightness-90 ${project.preview.crop}`}
+              />
+            </div>
             <div className="flex flex-1 flex-col p-5 sm:p-6">
               <ProjectBody project={project} locale={locale} />
             </div>
@@ -64,9 +66,9 @@ function ProjectBody({
         {project.description[locale]}
       </p>
       <ul className="mt-4 mb-5 flex flex-wrap gap-1.5">
-        {project.tags.map((tag) => (
-          <li key={tag} className="rounded-full bg-accent/10 px-2.5 py-1 text-xs font-medium text-accent">
-            {tag}
+        {project.tags.map((technology) => (
+          <li key={technology} className={tag}>
+            {technology}
           </li>
         ))}
       </ul>
@@ -75,12 +77,12 @@ function ProjectBody({
         <Link
           href={`/${locale}${projectPath(project.slug)}`}
           prefetch
-          className={primary}
+          className={`${primary} after:absolute after:inset-0`}
         >
           {t.details}
           <span className="sr-only">: {project.title[locale]}</span>
         </Link>
-        <a href={project.link} {...external} className={textLink}>
+        <a href={project.link} {...external} className={`${textLink} relative z-10`}>
           {t.source}
           <span className="sr-only">: {project.title[locale]}</span>
           <ArrowUpRight aria-hidden className="size-4" />

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { SiteHeader } from "@/components/site-header";
-import { container } from "@/components/ui/styles";
+import { container, tag } from "@/components/ui/styles";
 import { dictionaries } from "@/content/dictionaries";
 import { pageMetadata } from "@/content/seo";
 import { experience } from "@/content/site";
@@ -55,7 +55,6 @@ export default async function ExperiencePage() {
               <article className="min-w-0">
                 <div className="flex items-center gap-4">
                   {job.logo && (
-                    // White backing keeps the dark lettering visible in dark mode.
                     <Image
                       src={job.logo}
                       alt=""
@@ -70,9 +69,9 @@ export default async function ExperiencePage() {
                   </div>
                 </div>
                 <ul className="mt-4 flex flex-wrap gap-2">
-                  {job.tags.map((tag) => (
-                    <li key={tag} className="rounded-md border border-line bg-surface px-2.5 py-1 text-sm">
-                      {tag}
+                  {job.tags.map((technology) => (
+                    <li key={technology} className={tag}>
+                      {technology}
                     </li>
                   ))}
                 </ul>

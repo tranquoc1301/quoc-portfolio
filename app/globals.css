@@ -32,16 +32,35 @@
   --color-on-accent: light-dark(#ffffff, #1a1b21);
   --color-linkedin: light-dark(#0a66c2, #70b5f9);
   --color-overlay: #000000;
-  --color-tile: #ffffff;
+  --color-input-border: light-dark(#878791, #757988);
+  --color-placeholder: light-dark(#656570, #93939f);
+  --color-success: light-dark(#15803d, #4ade80);
+  --color-error: light-dark(#b91c1c, #fca5a5);
+  --color-warning: light-dark(#92400e, #fcd34d);
+  --color-tile: light-dark(#ffffff, #f1f3f7);
+  --color-tag-bg: light-dark(#f1f2f5, #303139);
+  --color-tag-fg: light-dark(#41414b, #c8c8d0);
   --font-sans: var(--font-be-vietnam), ui-sans-serif, system-ui, sans-serif;
 }
 
 html {
   scroll-behavior: smooth;
 }
+
+/* Leave room for the sticky header on keyboard navigation and skip links.
+   Section anchors have their own responsive scroll margins. */
+main, main :is(a, button, input, textarea, select, [tabindex]) {
+  scroll-margin-top: 5rem;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
   }
 }
 
