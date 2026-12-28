@@ -1,7 +1,7 @@
 "use client";
 
 import { Check, Monitor, Moon, Sun } from "lucide-react";
-import { useLayoutEffect, useState } from "react";
+import { useState } from "react";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -9,6 +9,7 @@ import {
   DropdownMenuRadioItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import { useSavedTheme } from "@/components/use-saved-theme";
 
 const options = [
   ["light", Sun],
@@ -16,14 +17,6 @@ const options = [
   ["system", Monitor],
 ] as const;
 type Theme = (typeof options)[number][0];
-
-const readTheme = () => {
-  try {
-    return localStorage.getItem("theme");
-  } catch {
-    return null;
-  }
-};
 
 export function ThemeToggle({
   label,
@@ -34,11 +27,7 @@ export function ThemeToggle({
 }) {
   const [theme, setTheme] = useState<string>("system");
 
-  // React's dev remount clears the attribute set by the inline script.
-  useLayoutEffect(() => {
-    const saved = readTheme();
-    if (saved) document.documentElement.dataset.theme = saved;
-  }, []);
+  useSavedTheme();
 
   function select(next: Theme) {
     setTheme(next);
