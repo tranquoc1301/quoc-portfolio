@@ -47,6 +47,7 @@ There is no test runner. After changes, run `bun run lint` and `bun run build` t
 ## Conventions
 
 - When adding or editing content, update **all three languages** (en, vi, ja). A new key in `Dictionary` must also be added to `vi.ts` and `ja.ts`.
+- In `content/site.ts`, type every field a visitor reads as `Text`, never `string`, including short ones such as labels, units and captions ("English" was once left untranslated this way). If a value is the same in all languages (GPA, JLPT), still write it three times. Plain `string` is only for proper names, job titles (`role` stays in English on purpose), numbers, technology names, slugs, URLs and file paths. Before finishing a content change, check every new `string` field against this rule.
 - Adding a locale: edit `content/i18n.ts` and `content/dictionaries/index.ts`, add the new `content/dictionaries/<locale>.ts`, add its name and icon in `components/language-menu.tsx`, add its Open Graph locale to `ogLocales` in `content/seo.ts`, translate `content/status.ts` and every `Text` value in `content/site.ts`, and add it to the `matcher` in `proxy.ts`.
 - Import alias: `@/` points to the repo root (e.g. `@/content/site`).
 - Colors use the tokens in `@theme` in `app/globals.css` (`bg`, `surface`, `fg`, `muted`, `line`, `accent`, `on-accent`, `linkedin`) with `light-dark()`, plus `overlay` (modal backdrop) and `tile` (white behind logos), both the same in both themes. Do not hardcode colors.
