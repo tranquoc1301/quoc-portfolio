@@ -38,7 +38,7 @@ export function Education({ locale }: { locale: Locale }) {
                 {results.map(({ label, value, outOf, project }) => (
                   // The label comes first in the HTML, the number first on screen.
                   <div key={value} className="flex flex-col items-start">
-                    <dt className="order-1 mt-1 text-sm text-muted">{label ?? t.education.thesis}</dt>
+                    <dt className="order-1 mt-1 text-sm text-muted">{label?.[locale] ?? t.education.thesis}</dt>
                     <dd className="text-3xl font-semibold tracking-tight sm:text-4xl">
                       {value}
                       {outOf && (
