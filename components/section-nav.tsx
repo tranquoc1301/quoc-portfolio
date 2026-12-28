@@ -13,7 +13,7 @@ import {
 } from "lucide-react";
 import { m } from "motion/react";
 import Link from "next/link";
-import { useEffect, useId, useRef, useState } from "react";
+import { createContext, useContext, useEffect, useId, useRef, useState } from "react";
 import { MotionProvider } from "@/components/motion-provider";
 import {
   DropdownMenu,
@@ -33,45 +33,65 @@ const icons = {
 
 export type NavId = keyof typeof icons;
 
+type Section = Exclude<NavId, "experience">;
+const ActiveSection = createContext<Section | null>(null);
+
+export function useActiveSection() {
+  return useContext(ActiveSection);
+}
+
 /** Header links that mark the section currently being read. A panel under the header below `lg`. */
 export function SectionNav({
   label,
   items,
   current,
+  children,
 }: {
   label: string;
   items: { id: NavId; title: string; href: string }[];
   /** Set on a standalone page, where scrolling does not change the mark. */
   current?: NavId;
+  children: React.ReactNode;
 }) {
-  const [active, setActive] = useState<NavId>();
+  // Share the reading position with the language selector.
+  const [active, setActive] = useState<Section | null>(null);
+  useEffect(() => {
+    if (current) return;
+    const sections = items.map(({ id }) => id).filter((id) => id !== "experience");
+
+    const update = () => {
+      const atBottom =
+        innerHeight + scrollY >= document.documentElement.scrollHeight - 2;
+      // The last section whose top has passed the upper third of the screen.
+      const passed = sections.filter((id) => {
+        const top = document.getElementById(id)?.getBoundingClientRect().top;
+        return top !== undefined && top <= innerHeight / 3;
+      });
+      setActive(scrollY <= 0 ? null : (atBottom ? sections : passed).at(-1) ?? null);
+    };
+    // Use a valid anchor until the first layout measurement. Once measured,
+    // the visible section wins even if the visitor left the hash unchanged.
+    const hash = window.location.hash.slice(1);
+    const initial = sections.find((id) => id === hash);
+    if (initial) {
+      queueMicrotask(() => setActive(initial));
+    }
+    const observer = new ResizeObserver(update);
+    observer.observe(document.documentElement);
+    addEventListener("scroll", update, { passive: true });
+    addEventListener("resize", update);
+    return () => {
+      observer.disconnect();
+      removeEventListener("scroll", update);
+      removeEventListener("resize", update);
+    };
+  }, [items, current]);
+
   // Unique per header: Next.js keeps the previous page mounted but hidden.
   const pillId = useId();
   const trigger = useRef<HTMLButtonElement>(null);
   // Set while a menu opened from the keyboard has not focused an item yet.
   const openedByKey = useRef(false);
-
-  useEffect(() => {
-    if (current) return;
-    const update = () => {
-      const atBottom =
-        innerHeight + scrollY >= document.documentElement.scrollHeight - 2;
-      // The last section whose top has passed the upper third of the screen.
-      const passed = items.filter(({ id }) => {
-        const top = document.getElementById(id)?.getBoundingClientRect().top;
-        return top !== undefined && top <= innerHeight / 3;
-      });
-      // Links to other pages have no element here, so they never match.
-      setActive((atBottom ? items.at(-1) : passed.at(-1))?.id);
-    };
-    update();
-    addEventListener("scroll", update, { passive: true });
-    addEventListener("resize", update);
-    return () => {
-      removeEventListener("scroll", update);
-      removeEventListener("resize", update);
-    };
-  }, [items, current]);
 
   const marked = current ?? active;
   // A bare hash stays a native link; other pages navigate on the client.
@@ -82,7 +102,7 @@ export function SectionNav({
 
   return (
     <>
-      <nav aria-label={label} className="hidden lg:block">
+      <nav aria-label={label} className="hidden lg:ml-auto lg:block">
         <MotionProvider>
           {/* layoutRoot: the header is sticky, so page scroll must not move the pill. */}
           <m.ul layoutRoot className="flex gap-1">
@@ -93,7 +113,7 @@ export function SectionNav({
                   <Anchor
                     href={href}
                     aria-current={mark(id)}
-                    className="relative isolate flex items-center gap-1 rounded-full px-3 py-1.5 text-sm font-medium whitespace-nowrap text-muted transition-colors duration-200 hover:text-fg aria-current:text-accent"
+                    className="relative isolate flex items-center gap-1 rounded-full px-3 min-h-11 text-sm font-medium whitespace-nowrap text-muted transition-[color,background-color] duration-150 hover:text-fg active:bg-accent/15 aria-current:text-accent"
                   >
                     {marked === id && (
                       <m.span
@@ -115,6 +135,7 @@ export function SectionNav({
           </m.ul>
         </MotionProvider>
       </nav>
+      <ActiveSection value={active}>{children}</ActiveSection>
       <DropdownMenu
         modal={false}
         onOpenChange={(open, { event }) => {

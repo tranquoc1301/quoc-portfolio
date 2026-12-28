@@ -4,6 +4,7 @@ import { LogoMark } from "@/components/logo-mark";
 import { SectionNav, type NavId } from "@/components/section-nav";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { dictionaries } from "@/content/dictionaries";
+import { skills } from "@/content/site";
 import type { Locale } from "@/content/i18n";
 
 // In display order. All but "experience" are sections of the home page.
@@ -41,24 +42,28 @@ export function SiteHeader({
       {/* The gutters match `container`, so from `sm` the bar lines up with the content. */}
       <header className="sticky top-2 z-20 mx-3 mt-2 rounded-full border border-line bg-surface/85 shadow-sm backdrop-blur has-[[data-slot=section-nav-trigger][data-popup-open]]:bg-surface sm:mx-8 lg:top-3 lg:mt-3 min-[64rem]:mx-auto min-[64rem]:max-w-[60rem]">
         <div className="flex items-center gap-x-1 py-1 pr-1.5 pl-5 lg:py-2 lg:pr-2.5 lg:gap-x-4">
-          <Link href={`/${locale}`} className="flex items-center gap-1.5 max-sm:-ml-2 max-sm:size-11 max-sm:justify-center text-lg font-semibold tracking-tight whitespace-nowrap">
+          <Link href={`/${locale}`} className="flex min-h-11 items-center gap-1.5 rounded-full transition-opacity duration-150 hover:opacity-85 active:opacity-75 max-sm:-ml-2 max-sm:size-11 max-sm:justify-center text-lg font-semibold tracking-tight whitespace-nowrap">
             <LogoMark className="size-7 shrink-0 sm:size-5.5" />
             {/* Phones show the mark alone; the name stays for screen readers. */}
             <span className="max-sm:sr-only">
               {firstWord} <span className="text-accent">{secondWord}</span>
             </span>
           </Link>
-          <div className="order-last lg:order-none lg:ml-auto">
-            <SectionNav
-              label={t.nav.label}
-              items={items}
-              current={page === "home" ? undefined : page}
-            />
-          </div>
-          <div className="ml-auto flex items-center gap-1 lg:ml-0">
-            <LanguageMenu label={t.language} current={locale} suffix={path} />
-            <ThemeToggle label={t.theme} names={t.themeNames} />
-          </div>
+          <SectionNav
+            label={t.nav.label}
+            items={items}
+            current={page === "home" ? undefined : page}
+          >
+            <div className="ml-auto flex items-center gap-1 lg:ml-0">
+              <LanguageMenu
+                label={t.language}
+                current={locale}
+                suffix={path}
+                skillIds={[...Object.keys(skills), "languages"]}
+              />
+              <ThemeToggle label={t.theme} names={t.themeNames} />
+            </div>
+          </SectionNav>
         </div>
       </header>
     </>

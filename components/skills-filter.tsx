@@ -1,9 +1,9 @@
 "use client";
 
-import { AnimatePresence, m } from "motion/react";
+import { AnimatePresence, m, useReducedMotion } from "motion/react";
 import Image from "next/image";
-import { useState } from "react";
 import { MotionProvider, motionReady } from "@/components/motion-provider";
+import { selectSkill, useSkillFilter } from "@/lib/home-url";
 
 // Logos that are written words: they need more of the tile to stay legible.
 const wordmarks = new Set(["odoo.svg", "node.svg", "mysql.svg"]);
@@ -23,11 +23,12 @@ export function SkillsFilter({
   allLabel: string;
   groups: Group[];
 }) {
-  const [active, setActive] = useState("all");
-  const [fadeIn, setFadeIn] = useState(false);
+  const active = useSkillFilter(groups.map(({ id }) => id));
+  const reduceMotion = useReducedMotion();
+
   const shown = groups
-    .filter((g) => active === "all" || g.id === active)
-    .flatMap((g) => g.items);
+    .filter(({ id }) => active === "all" || active === id)
+    .flatMap(({ items }) => items);
 
   return (
     <>
@@ -60,28 +61,27 @@ export function SkillsFilter({
           <button
             key={g.id}
             type="button"
+            value={g.id}
             aria-pressed={active === g.id}
-            onClick={() => {
-              setActive(g.id);
-              setFadeIn(motionReady());
-            }}
-            className="cursor-pointer rounded-full border border-line bg-surface px-4 py-1.5 text-sm font-medium hover:border-accent aria-pressed:border-accent aria-pressed:bg-accent aria-pressed:text-on-accent"
+            onClick={() => selectSkill(g.id)}
+            className="min-h-11 cursor-pointer rounded-full border border-input-border bg-surface px-4 text-sm font-medium transition-[background-color,border-color,color,scale] duration-150 hover:border-accent hover:text-accent active:scale-95 aria-pressed:border-accent aria-pressed:bg-accent aria-pressed:text-on-accent aria-pressed:hover:text-on-accent motion-reduce:active:scale-100"
           >
             {g.title}
           </button>
         ))}
       </div>
       <MotionProvider>
-        {/* Relative: tiles on their way out are positioned against the list. */}
+        {/* Exiting tiles are positioned relative to the grid. */}
         <ul className="relative hidden grid-cols-3 gap-3 sm:grid lg:grid-cols-4">
           <AnimatePresence initial={false} mode="popLayout">
             {shown.map(({ name, icon }) => (
               <m.li
                 key={name}
                 layout="position"
-                initial={fadeIn && { opacity: 0 }}
+                initial={!reduceMotion && motionReady() && { opacity: 0 }}
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
+                transition={reduceMotion ? { duration: 0 } : undefined}
                 className="flex items-center gap-3 rounded-xl border border-line bg-surface p-3 text-sm font-medium"
               >
                 <SkillIcon icon={icon} />
@@ -95,11 +95,13 @@ export function SkillsFilter({
   );
 }
 
-// White tile keeps dark logos visible in dark mode.
+// A light tile keeps dark logos visible in dark mode.
 function SkillIcon({ icon, small }: { icon: string; small?: boolean }) {
   const wordmark = wordmarks.has(icon);
   const [tile, logo] = small
-    ? ["size-6 rounded-full", wordmark ? "size-5" : "size-3.5"]
+    ? wordmark
+      ? ["h-7 w-9 rounded-lg", "h-7 w-8"]
+      : ["size-7 rounded-full", "size-4"]
     : ["size-10 rounded-lg", wordmark ? "size-9" : "size-6"];
 
   return (
