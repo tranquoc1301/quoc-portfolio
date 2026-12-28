@@ -28,9 +28,9 @@ There is no test runner. After changes, run `bun run lint` and `bun run build` t
 - `content/i18n.ts` — `locales`, `defaultLocale`, the `Locale` type and `Text` (`Record<Locale, string>`).
 - `content/dictionaries/{en,vi,ja}.ts` — UI strings. `en.ts` defines the `Dictionary` type; `vi` and `ja` must match it. Never import them (types aside) in a client component: that ships all three languages to every visitor.
 - `content/status.ts` — strings of the 404 and error pages, kept apart because those pages are client components.
-- `content/site.ts` — content data (profile, projects, experience, skills). Every displayed string uses `Text` with all three languages.
+- `content/site.ts` — content data (profile, projects, experience, skills, education). Every displayed string uses `Text` with all three languages.
 - `components/` — shared components; `components/ui/` has the shadcn/ui components (Base UI, `components.json`) and holds shared Tailwind class strings in `styles.ts`.
-- `components/sections/` — server components for the home page sections (hero, projects, about, skills, contact, footer); `app/[lang]/page.tsx` only composes them.
+- `components/sections/` — server components for the home page sections (hero, about, projects, skills, education, contact, footer); `app/[lang]/page.tsx` only composes them.
 - `lib/` — `locale.ts` has `getLocale()`, the locale in the URL or a 404: use it in every page and layout. `contact.ts` has the limits and types shared by the contact form and its server action. `utils.ts` only serves the shadcn alias.
 - `app/global-not-found.tsx` — 404 for every URL that matches no route (enabled by `experimental.globalNotFound`). It is needed because the root layout lives under `[lang]`, so it cannot wrap unmatched URLs. `app/[lang]/error.tsx` handles errors inside a page.
 - `content/seo.ts` — `siteUrl`, `pagePaths` and `pageMetadata()` (title, canonical, hreflang with `x-default`, Open Graph, Twitter). Use it for every page's `generateMetadata`; a page's `openGraph` replaces its parent's, so never set it by hand. `app/sitemap.ts` and `app/robots.ts` read from it. The Open Graph image lives in `app/[lang]/opengraph-image.tsx`; each child segment that sets its own metadata (`experience/`, `projects/[slug]/`) re-exports it. Next.js fills the Twitter card from Open Graph, so add no `twitter` metadata or images. The home page also renders ProfilePage JSON-LD (`components/json-ld.tsx`) and each project page SoftwareSourceCode; both point at the same Person through `personId`.
@@ -39,7 +39,7 @@ There is no test runner. After changes, run `bun run lint` and `bun run build` t
 - Animation: prefer CSS; use Motion (`motion/react`) only for layout and exit animations. Wrap `m.*` elements (never `motion.*`) in `components/motion-provider.tsx`, which loads the features lazily and respects reduced motion. It loads nothing below `sm`, where everything animated is hidden; an element shown on phones would appear there without its animation.
 - Icons come from `lucide-react`. shadcn's stock classes assume other meanings for `accent` and `muted`: after `bunx shadcn@latest add`, restyle the new component with this site's tokens.
 - `app/actions.ts` — `sendMessage` server action for the contact form (nodemailer + Gmail, `website` honeypot, validation and in-memory rate limiting). It works without JavaScript too, so the form's first render has to use the state it returns.
-- `public/projects/` — project screenshots; `public/icons/` — technology icons.
+- `public/projects/` — project screenshots; `public/icons/` — technology icons; `public/education/` — school logos.
 - Logo: `app/icon.svg`, `app/favicon.ico` and `app/apple-icon.png` are the browser and home screen icons; `components/logo-mark.tsx` draws the same Q in the header with the theme tokens. Change them together.
 
 `next.config.ts` enables `cacheComponents` and `partialPrefetching`, so follow the Cache Components model when fetching data or using dynamic APIs (`headers()`, etc.). Read the docs in `node_modules/next/dist/docs/` before writing Next.js code.

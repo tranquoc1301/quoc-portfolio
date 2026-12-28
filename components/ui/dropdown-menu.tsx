@@ -53,13 +53,13 @@ function DropdownMenuPanel({
       {/* Both layers stay below the header (z-20), so its buttons keep working. */}
       <MenuPrimitive.Backdrop
         data-slot="dropdown-menu-overlay"
-        className="fixed inset-0 z-10 touch-none bg-overlay/50 transition-opacity duration-200 data-ending-style:opacity-0 data-starting-style:opacity-0 motion-reduce:transition-none md:hidden"
+        className="fixed inset-0 z-10 touch-none bg-overlay/50 transition-opacity duration-200 data-ending-style:opacity-0 data-starting-style:opacity-0 motion-reduce:transition-none lg:hidden"
       />
       <MenuPrimitive.Positioner
         anchor={anchor}
         sideOffset={8}
         collisionPadding={8}
-        className="z-10 w-(--anchor-width) md:hidden"
+        className="z-10 w-(--anchor-width) lg:hidden"
       >
         <MenuPrimitive.Popup
           data-slot="dropdown-menu-panel"

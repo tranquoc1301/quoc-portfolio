@@ -11,6 +11,7 @@ export const en = {
     label: "Main navigation",
     projects: "Projects",
     skills: "Skills",
+    education: "Education",
     experience: "Experience",
     about: "About",
     contact: "Contact",
@@ -28,6 +29,10 @@ export const en = {
   viewProjects: "View my projects",
   projectsText: "Personal projects, each one a chance to learn and grow.",
   skillsText: "Technologies and tools I work with.",
+  education: {
+    text: "My studies and academic background.",
+    thesis: "Graduation project",
+  },
   all: "All",
   filterLabel: "Filter skills by category",
   copy: "Copy email",
