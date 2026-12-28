@@ -24,6 +24,7 @@ export const en = {
   workExperience: "Work experience",
   experienceTitle: "Work Experience – Tran Quoc · Odoo & React",
   experienceText: "Tran Quoc's work experience: Odoo 19 manufacturing, quality and maintenance features at A1 Consulting, and React frontend work at Sun Asterisk.",
+  heroName: { family: "Tran", given: "Quoc" },
   greeting: "Hi, I'm",
   greetingSuffix: "",
   viewProjects: "View my projects",

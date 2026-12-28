@@ -17,7 +17,6 @@ export function Education({ locale }: { locale: Locale }) {
         {education.map(({ name, logo, period, major, results }) => (
           <li key={logo} className="py-6 first:pt-0 last:pb-0 sm:py-8">
             <div className="flex items-center gap-4">
-              {/* White backing in both themes, like the other logos. */}
               <Image
                 src={logo}
                 alt=""
@@ -51,7 +50,7 @@ export function Education({ locale }: { locale: Locale }) {
                       <dd className="order-2">
                         <Link
                           href={`/${locale}${projectPath(project)}`}
-                          className={`${textLink} py-1.5`}
+                          className={textLink}
                         >
                           {projects.find(({ slug }) => slug === project)?.title[locale]}
                           <ArrowRight aria-hidden className="size-4" />

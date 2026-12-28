@@ -7,7 +7,7 @@ const DropdownMenu = MenuPrimitive.Root;
 const DropdownMenuRadioGroup = MenuPrimitive.RadioGroup;
 
 const item =
-  "flex cursor-pointer items-center gap-2.5 rounded-lg px-2.5 py-2 text-sm outline-none select-none data-highlighted:bg-line/60";
+  "flex min-h-11 cursor-pointer items-center gap-2.5 rounded-lg px-2.5 py-2 text-sm select-none transition-[background-color,color] duration-150 data-highlighted:bg-line/60 active:bg-line focus-visible:-outline-offset-2! data-disabled:cursor-default data-disabled:opacity-50";
 
 function DropdownMenuTrigger({
   className,
@@ -17,7 +17,7 @@ function DropdownMenuTrigger({
     <MenuPrimitive.Trigger
       data-slot="dropdown-menu-trigger"
       className={cn(
-        "flex h-9 min-w-9 cursor-pointer items-center justify-center rounded-full text-sm font-medium text-muted hover:bg-line/60 hover:text-fg data-popup-open:bg-line/60 data-popup-open:text-fg",
+        "flex h-11 min-w-11 cursor-pointer items-center justify-center rounded-full text-sm font-medium text-muted transition-[background-color,color] duration-150 active:bg-line disabled:cursor-default disabled:opacity-50 hover:bg-line/60 hover:text-fg data-popup-open:bg-line/60 data-popup-open:text-fg",
         className,
       )}
       {...props}
@@ -32,7 +32,7 @@ function DropdownMenuContent({ className, ...props }: MenuPrimitive.Popup.Props)
         <MenuPrimitive.Popup
           data-slot="dropdown-menu-content"
           className={cn(
-            "min-w-44 rounded-xl border border-line bg-surface p-1 shadow-lg outline-none",
+            "max-h-(--available-height) min-w-44 overflow-y-auto rounded-xl border border-line bg-surface p-1 shadow-lg outline-none transition-[translate,opacity] duration-200 data-starting-style:-translate-y-1 data-starting-style:opacity-0 data-ending-style:-translate-y-1 data-ending-style:opacity-0 motion-reduce:transition-none",
             className,
           )}
           {...props}
@@ -53,7 +53,7 @@ function DropdownMenuPanel({
       {/* Both layers stay below the header (z-20), so its buttons keep working. */}
       <MenuPrimitive.Backdrop
         data-slot="dropdown-menu-overlay"
-        className="fixed inset-0 z-10 touch-none bg-overlay/50 transition-opacity duration-200 data-ending-style:opacity-0 data-starting-style:opacity-0 motion-reduce:transition-none lg:hidden"
+        className="fixed inset-0 z-10 bg-overlay/50 transition-opacity duration-200 data-ending-style:opacity-0 data-starting-style:opacity-0 motion-reduce:transition-none lg:hidden"
       />
       <MenuPrimitive.Positioner
         anchor={anchor}

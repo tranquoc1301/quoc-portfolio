@@ -18,7 +18,7 @@ export function About({ locale }: { locale: Locale }) {
       <ul className="grid gap-3 sm:grid-cols-3 sm:gap-6">
         {interests.map(([id, Icon]) => (
           <li key={id} className={`${card} flex gap-4 p-4 sm:block sm:p-6 sm:text-center`}>
-            <span className="grid size-11 shrink-0 place-items-center sm:mx-auto sm:size-12 rounded-full bg-accent/10 text-accent">
+            <span className="grid size-11 shrink-0 place-items-center sm:mx-auto sm:size-12 rounded-full bg-tag-bg text-tag-fg">
               <Icon aria-hidden className="size-5 sm:size-6" />
             </span>
             <div>

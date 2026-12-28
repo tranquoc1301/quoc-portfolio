@@ -26,6 +26,7 @@ export const vi: Dictionary = {
   workExperience: "Kinh nghiệm làm việc",
   experienceTitle: "Kinh nghiệm làm việc – Trần Quốc · Odoo và React",
   experienceText: "Kinh nghiệm của Trần Quốc: phát triển tính năng sản xuất, chất lượng và bảo trì trên Odoo 19 tại A1 Consulting, frontend React tại Sun Asterisk.",
+  heroName: { family: "Trần", given: "Quốc" },
   greeting: "Xin chào, tôi là",
   greetingSuffix: "",
   viewProjects: "Xem dự án",

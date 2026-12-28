@@ -26,6 +26,7 @@ export const ja: Dictionary = {
   workExperience: "職務経歴",
   experienceTitle: "職務経歴 – Tran Quoc｜Odoo・React",
   experienceText: "Tran Quocの職務経歴。A1 ConsultingでのOdoo 19の製造・品質管理・設備保全機能の開発と、Sun AsteriskでのReactによるフロントエンド開発を紹介します。",
+  heroName: { family: "Tran", given: "Quoc" },
   greeting: "はじめまして、",
   greetingSuffix: "です",
   viewProjects: "制作物を見る",

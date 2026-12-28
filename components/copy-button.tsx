@@ -27,9 +27,9 @@ export function CopyButton({
   }
 
   return (
-    <button type="button" onClick={copy} className={className}>
+    <button type="button" onClick={copy} className={`${className} transition-colors duration-150 active:bg-line`}>
       {done ? (
-        <Check aria-hidden className="size-4" />
+        <Check aria-hidden className="size-4 text-success" />
       ) : (
         <Copy aria-hidden className="size-4" />
       )}
