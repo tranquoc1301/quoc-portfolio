@@ -66,7 +66,7 @@ components/          Shared components
 components/sections/ Home page sections (server components)
 components/ui/       shadcn/ui components and shared Tailwind classes
 content/             Content: site.ts, seo.ts, i18n.ts, status.ts, dictionaries/{en,vi,ja}.ts
-lib/                 Locale helper, contact form limits, `cn` re-export for shadcn/ui
+lib/                 Locale helper, contact form limits, skill filter URL, `cn` re-export for shadcn/ui
 public/projects/     Project screenshots
 public/icons/        Technology icons
 proxy.ts             Locale redirect
