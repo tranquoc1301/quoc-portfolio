@@ -1,5 +1,21 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <rect width="32" height="32" rx="7" fill="#1d4ed8"/>
-  <path d="M17.5 17.5l7 7" stroke="#fff" stroke-width="4"/>
-  <circle cx="15.5" cy="15.5" r="8" fill="none" stroke="#fff" stroke-width="4"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" role="img" aria-label="Quoc Portfolio">
+  <style>
+    .small { display: none }
+    @media (max-width: 20px) {
+      .regular { display: none }
+      .small { display: inline }
+    }
+    @media (prefers-color-scheme: dark) {
+      path:first-child { fill: #E4E4E8 }
+      path:last-child { fill: #7AA7FF }
+    }
+  </style>
+  <g class="regular">
+    <path fill="#18181B" d="M11.1308 14.1635 A7.25 7.25 0 1 1 13.4669 12.2086 L11.7028 10.0035 A4.55 4.55 0 1 0 9.3941 11.9926Z"/>
+    <path fill="#1D4ED8" d="M8.3 10H11.2L15.6 15.5H12.7Z"/>
+  </g>
+  <g class="small">
+    <path fill="#18181B" d="M10.7318 14.3584 A7.25 7.25 0 1 1 13.7088 11.8798 L11.6865 9.3519 A4.25 4.25 0 1 0 8.7496 11.8808Z"/>
+    <path fill="#1D4ED8" d="M8 10H11.45L15.85 15.5H12.4Z"/>
+  </g>
 </svg>
