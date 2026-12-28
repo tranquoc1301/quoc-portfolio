@@ -2,6 +2,7 @@
 
 import { Fragment, useSyncExternalStore } from "react";
 import { container, outline, primary } from "@/components/ui/styles";
+import { useSavedTheme } from "@/components/use-saved-theme";
 import { isLocale, locales, type Locale } from "@/content/i18n";
 import { statusText } from "@/content/status";
 
@@ -26,6 +27,7 @@ export function StatusView({
   kind: "notFound" | "error";
   retry?: () => void;
 }) {
+  useSavedTheme();
   const locale = useSyncExternalStore<Locale | undefined>(
     subscribe,
     urlLocale,

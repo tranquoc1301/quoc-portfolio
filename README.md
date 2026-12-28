@@ -7,7 +7,7 @@ Built with Next.js 16 (App Router), React 19, Tailwind CSS 4 and TypeScript, and
 ## Features
 
 - Multilingual routes (`/en`, `/vi`, `/ja`); `proxy.ts` redirects to the right locale based on the `Accept-Language` header.
-- Home page with hero, projects, about, skills and contact sections, plus a separate experience page.
+- Home page with hero, projects, about, skills and contact sections, plus a separate experience page and one page per project.
 - Contact form that sends real email through Gmail SMTP (nodemailer), with a honeypot field, validation and in-memory rate limiting.
 - Full SEO setup: metadata, canonical URLs, hreflang, Open Graph, Twitter cards, sitemap, robots and JSON-LD.
 - Localized 404 and error pages.
@@ -58,7 +58,7 @@ If `GMAIL_USER` or `GMAIL_APP_PASSWORD` is missing, the contact form returns the
 ## Project structure
 
 ```
-app/[lang]/          Locale pages (home, experience, layout, error)
+app/[lang]/          Locale pages (home, experience, projects, layout, error)
 app/actions.ts       Server action for the contact form
 app/global-*.tsx     Global 404 and error pages
 app/sitemap.ts       Sitemap (robots.ts sits beside it)

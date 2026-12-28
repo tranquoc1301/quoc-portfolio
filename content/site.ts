@@ -10,16 +10,26 @@ export const profile = {
 };
 
 export const projects: {
+  // Last part of the project's URL: keep it stable once published.
+  slug: string;
   title: Text;
+  metaTitle: Text;
   description: Text;
   link: string;
   tags: string[];
   // Imported, so Next.js knows the size and reserves the right space.
   image: StaticImageData;
+  imageAlt: Text;
   highlights: Record<Locale, string[]>;
 }[] = [
   {
+    slug: "codelab",
     title: { en: "CodeLab", vi: "CodeLab", ja: "CodeLab" },
+    metaTitle: {
+      en: "CodeLab – AI Coding Practice Platform · Tran Quoc",
+      vi: "CodeLab – Nền tảng luyện lập trình với AI · Trần Quốc",
+      ja: "CodeLab – AIヒント付きプログラミング学習｜Tran Quoc",
+    },
     description: {
       en: "A coding practice platform that gives AI hints on failed submissions and recommends what to solve next.",
       vi: "Nền tảng luyện lập trình, dùng AI gợi ý cách sửa bài nộp sai và đề xuất bài nên luyện tiếp.",
@@ -27,6 +37,11 @@ export const projects: {
     },
     link: "https://github.com/tranquoc1301/CodeLab",
     image: codelabProblems,
+    imageAlt: {
+      en: "Problems page with topic filters, a search box and a list of exercises labeled by difficulty.",
+      vi: "Trang danh sách bài tập với bộ lọc chủ đề, ô tìm kiếm và nhãn độ khó của từng bài.",
+      ja: "トピックの絞り込み、検索欄、難易度付きの問題一覧が並ぶ問題ページ。",
+    },
     highlights: {
       en: [
         "Write code in the Monaco Editor and get it judged by Judge0, test case by test case.",
@@ -50,7 +65,13 @@ export const projects: {
     tags: ["FastAPI", "React", "TypeScript", "PostgreSQL", "Redis", "Docker"],
   },
   {
+    slug: "quoc-portfolio",
     title: { en: "Quoc Portfolio", vi: "Quoc Portfolio", ja: "Quoc Portfolio" },
+    metaTitle: {
+      en: "Quoc Portfolio – Multilingual Next.js 16 Website · Tran Quoc",
+      vi: "Quoc Portfolio – Website đa ngôn ngữ với Next.js 16 · Trần Quốc",
+      ja: "Quoc Portfolio – Next.js 16製の多言語サイト｜Tran Quoc",
+    },
     description: {
       en: "A multilingual portfolio on the Next.js 16 App Router, with a contact form that sends real email through Gmail SMTP.",
       vi: "Portfolio đa ngôn ngữ trên Next.js 16 App Router, có form liên hệ gửi mail thật qua Gmail SMTP.",
@@ -58,6 +79,11 @@ export const projects: {
     },
     link: "https://github.com/tranquoc1301/quoc-portfolio",
     image: portfolioHome,
+    imageAlt: {
+      en: "English home page in light mode, with a greeting, a short introduction and two buttons.",
+      vi: "Trang chủ tiếng Anh ở chế độ sáng, gồm lời chào, đoạn giới thiệu ngắn và hai nút bấm.",
+      ja: "ライトモードの英語版トップページ。挨拶、短い自己紹介、2つのボタンが表示されている。",
+    },
     highlights: {
       en: [
         "English, Vietnamese and Japanese interface, with light and dark mode.",
@@ -78,6 +104,8 @@ export const projects: {
     tags: ["Next.js 16", "TypeScript", "Tailwind CSS v4", "Nodemailer"],
   },
 ];
+
+export type Project = (typeof projects)[number];
 
 // [name, icon file in public/icons]
 export const skills = {

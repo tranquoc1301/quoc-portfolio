@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { dictionaries } from "./dictionaries";
 import { defaultLocale, locales, type Locale } from "./i18n";
+import { projects } from "./site";
 
 // Production origin. Set NEXT_PUBLIC_SITE_URL to the custom domain; on Vercel
 // the production URL is the fallback, and localhost keeps local builds working.
@@ -11,8 +12,17 @@ export const siteUrl = (
     : "http://localhost:3000")
 ).replace(/\/$/, "");
 
+export const projectPath = (slug: string) => `/projects/${slug}`;
+
 // Pages that exist in every locale, relative to `/{locale}`.
-export const pagePaths = ["", "/experience"] as const;
+export const pagePaths = [
+  "",
+  "/experience",
+  ...projects.map(({ slug }) => projectPath(slug)),
+];
+
+// Same person on every page and in every language, for structured data.
+export const personId = `${siteUrl}/#person`;
 
 const ogLocales: Record<Locale, string> = {
   en: "en_US",
@@ -33,7 +43,7 @@ export function pageMetadata({
   description,
 }: {
   locale: Locale;
-  path?: (typeof pagePaths)[number];
+  path?: string;
   title: string;
   description: string;
 }): Metadata {

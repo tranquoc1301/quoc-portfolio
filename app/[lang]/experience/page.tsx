@@ -14,7 +14,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return pageMetadata({
     locale,
     path: "/experience",
-    title: `${t.nav.experience} — ${t.name}`,
+    title: t.experienceTitle,
     description: t.experienceText,
   });
 }
