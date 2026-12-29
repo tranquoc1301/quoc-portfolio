@@ -1,6 +1,7 @@
 // Starts the production build and checks what `next build` cannot: status codes
 // and locale redirects. Run `bun run build` first.
 import { spawn } from "node:child_process";
+import { constants } from "node:os";
 import { setTimeout as sleep } from "node:timers/promises";
 import { defaultLocale, locales } from "@/content/i18n";
 import { config } from "@/proxy";
@@ -92,14 +93,33 @@ function checkMatcher() {
 }
 
 let ready = false;
+let output = "";
 const server = spawn("node_modules/.bin/next", ["start", "-p", port], {
   stdio: ["ignore", "pipe", "inherit"],
 });
 server.on("error", (error) => console.error(error));
+// A failed spawn emits "error" and may never emit "exit".
+const exited = new Promise<void>((resolve) => {
+  server.once("exit", () => resolve());
+  server.once("error", () => resolve());
+});
 server.stdout.on("data", (chunk: Buffer) => {
   process.stdout.write(chunk);
-  if (chunk.toString().includes("Ready")) ready = true;
+  if (ready) return;
+  // "Ready" can be split across chunks, so keep the end of the last ones.
+  output += chunk.toString();
+  ready = output.includes("Ready");
+  output = output.slice(-100);
 });
+
+// Without this, stopping the script would leave the server holding the port.
+// `once` lets a second signal end the script at once if the server hangs.
+for (const signal of ["SIGINT", "SIGTERM", "SIGHUP"] as const)
+  process.once(signal, async () => {
+    server.kill();
+    await exited;
+    process.exit(128 + constants.signals[signal]);
+  });
 
 try {
   checkMatcher();
@@ -111,6 +131,7 @@ try {
   failures.push(String(error));
 } finally {
   server.kill();
+  await exited;
 }
 
 if (failures.length > 0) {
