@@ -42,8 +42,9 @@ Open [http://localhost:3000](http://localhost:3000).
 | `bun run build` | Create a production build  |
 | `bun start`     | Serve the production build |
 | `bun run lint`  | Run ESLint                 |
+| `bun run smoke` | Check the production build |
 
-There is no test runner. After making changes, run `bun run lint` and `bun run build`.
+There is no test runner. After making changes, run `bun run lint`, `bun run build` and `bun run smoke` (it checks pages, 404s and locale redirects on the build).
 
 ### Environment variables
 

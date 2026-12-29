@@ -17,9 +17,10 @@ bun install
 bun dev        # next dev
 bun run build  # next build
 bun run lint   # eslint
+bun run smoke  # checks the production build over HTTP; build first
 ```
 
-There is no test runner. After changes, run `bun run lint` and `bun run build` to verify.
+There is no test runner. After changes, run `bun run lint`, `bun run build` and `bun run smoke` to verify. `scripts/smoke.ts` checks every sitemap URL, 404s, locale redirects and the `proxy.ts` matcher; CI runs it too.
 
 ## Architecture
 
